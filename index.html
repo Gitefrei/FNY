@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCKNYE Festival — Checklist Duo, Budget & Infos</title>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f2f8;
+      --text: #181a20;
+      --muted: #5c6475;
+      --border: #e3e6ef;
+      --accent: #5b46f6;
+      --accent-soft: rgba(91, 70, 246, 0.1);
+      --ok: #129468;
+      --ok-soft: rgba(18, 148, 104, 0.12);
+      --danger: #d64545;
+      --danger-soft: rgba(214, 69, 69, 0.08);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.1);
+      --shadow: 0 2px 12px rgba(20, 24, 40, 0.05);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-soft: #1f2430;
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --border: #272c3a;
+      --accent: #8273ff;
+      --accent-soft: rgba(130, 115, 255, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .title-block h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.15s;
+    }
+
+    .check-item:last-child { border-bottom: 0; }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      cursor: pointer;
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .check-item label strong {
+      font-weight: 600;
+    }
+
+    .check-item label .note {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .check-item.done label {
+      text-decoration: line-through;
+      color: var(--muted);
+      opacity: 0.68;
+    }
+
+    .del-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover { color: var(--danger); background: var(--danger-soft); }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input, .add-row select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .add-row input { flex: 1; min-width: 180px; }
+
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(214, 69, 69, 0.25);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .alert-danger h2 {
+      color: var(--danger);
+      margin-top: 0;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .alert-warn strong { color: var(--warn); }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .clean-list li { margin-bottom: 6px; }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card.highlight {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total-row td { font-weight: 700; border-bottom: 0; background: var(--surface-soft); }
+
+    .budget-input {
+      width: 92px;
+      text-align: right;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .paid-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .tip-box {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .tip-box strong { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .container { padding: 18px 12px 48px; }
+      .card { padding: 15px 14px; }
+      th, td { padding: 8px 4px; font-size: 0.84rem; }
+      .budget-input { width: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>FCKNYE Festival — Préparation à deux</h1>
+        <p class="subtitle">Brussels Expo · 30 déc. 2026 – 2 jan. 2027 · Voiture & Camping Indoor Duo</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="themeBtn" type="button">Mode sombre</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="checklist" type="button">Checklist Duo</button>
+      <button class="tab-btn" data-tab="budget" type="button">Pronostic budget</button>
+      <button class="tab-btn" data-tab="infos" type="button">Infos & Voiture</button>
+    </nav>
+
+    <!-- PANEL 1 : CHECKLIST -->
+    <section id="tab-checklist" class="panel active">
+      <div class="alert-warn">
+        <strong>Rappels importants :</strong> En voiture étrangère, l'enregistrement gratuit sur <strong>lez.brussels</strong> est obligatoire avant d'arriver à Brussels Expo (sinon 350 € d'amende). Côté tente, un <em>Pack Camping Duo</em> couvre <strong>1 emplacement pour 1 tente 2 places</strong> (tente autoportante obligatoire, non fournie).
+      </div>
+
+      <div class="card">
+        <div class="progress-header">
+          <div>
+            <strong id="progressText">0 / 0 éléments prêts</strong>
+            <span class="pill ok" id="progressPct" style="margin-left:8px;">0%</span>
+          </div>
+          <button class="btn-ghost" id="resetChecklistBtn" type="button">Tout décocher</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="chip active" data-filter="all" type="button">Tout</button>
+            <button class="chip" data-filter="todo" type="button">À emporter</button>
+            <button class="chip" data-filter="done" type="button">Dans le sac</button>
+          </div>
+          <div class="filter-group">
+            <button class="chip active" id="toggleCampingBtn" type="button">Camping Indoor Duo inclus</button>
+          </div>
+        </div>
+
+        <form class="add-row" id="addItemForm">
+          <input type="text" id="newItemInput" placeholder="Ajouter un élément (ex. lunettes, accessoire…)" required />
+          <select id="newItemCat"></select>
+          <button class="btn-primary" type="submit">+ Ajouter</button>
+        </form>
+      </div>
+
+      <div class="grid-2" id="checklistGrid"></div>
+
+      <div class="alert-danger">
+        <h2>Strictement interdit (FAQ officielle FCKNYE)</h2>
+        <ul class="clean-list">
+          <li><strong>Tout objet en verre</strong> (bouteilles, flacons de parfum, pots).</li>
+          <li><strong>Alcool & boissons extérieures</strong> dans la zone festival (règles distinctes au camping : 0 verre, 0 alcool &gt; 15°).</li>
+          <li><strong>Camelbaks / poches à eau</strong> et <strong>parapluies</strong> (prends un K-Way, pas un parapluie).</li>
+          <li><strong>Caméras, appareils photo et enregistreurs</strong> (hors presse accréditée).</li>
+          <li><strong>Pointeurs laser</strong>, objets tranchants, armes, feux d'artifice ou objets lançables.</li>
+          <li><strong>Réchauds, bouteilles de gaz, barbecues, radiateurs, bouilloires, générateurs</strong>.</li>
+          <li><strong>Vélos, trottinettes</strong> et <strong>enceintes / sound systems</strong> (calme demandé 3h–11h en zone repos).</li>
+          <li><strong>Dormir sans tente</strong> à même le sol dans le camping indoor (tente autoportante obligatoire).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PANEL 2 : BUDGET -->
+    <section id="tab-budget" class="panel">
+      <div class="card">
+        <h2>
+          Estimation par profil (par personne · places déjà achetées)
+          <span class="pill accent" id="activeScenarioLabel">Confort</span>
+        </h2>
+        <div class="filter-group" style="margin-bottom:14px;">
+          <button class="chip" data-scenario="eco" type="button">Mode Éco</button>
+          <button class="chip active" data-scenario="confort" type="button">Mode Confort</button>
+          <button class="chip" data-scenario="large" type="button">Mode Large</button>
+        </div>
+        <div class="summary-cards" id="scenarioSummary"></div>
+        <div class="tip-box">
+          <strong>À deux en voiture :</strong> Les frais de route, le parking (~12 €/j à Parking C) et le casier (~25–30 € sur 3 jours) se divisent par deux. Si votre pack Camping Duo est déjà pris avec vos places, cochez aussi « Camping Indoor Duo » comme payé ci-dessous.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          Calculateur perso (par personne)
+          <button class="btn-ghost" id="applyScenarioBtn" type="button">Charger le profil sélectionné</button>
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Poste de dépense</th>
+              <th style="width:90px;text-align:center;">Déjà payé</th>
+              <th class="num">Montant / pers. (€)</th>
+            </tr>
+          </thead>
+          <tbody id="personalBudgetBody"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td>Total global / pers.</td>
+              <td></td>
+              <td class="num" id="totalGlobalVal">0 €</td>
+            </tr>
+            <tr>
+              <td>Déjà payé / pers.</td>
+              <td></td>
+              <td class="num" id="totalPaidVal" style="color:var(--ok);font-weight:600;">0 €</td>
+            </tr>
+            <tr>
+              <td><strong>Reste à prévoir / pers.</strong></td>
+              <td></td>
+              <td class="num" id="totalRemainingVal" style="color:var(--accent);font-weight:700;font-size:1.05rem;">0 €</td>
+            </tr>
+            <tr>
+              <td><strong>Reste à prévoir pour 2</strong></td>
+              <td></td>
+              <td class="num" id="totalRemainingTwoVal" style="color:var(--muted);font-weight:600;">0 €</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Trajet en voiture vers Bruxelles</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Distance / Poste</th>
+                <th class="num">Pour la voiture (÷ 2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Enregistrement LEZ (<code>lez.brussels</code>)</td><td class="num">0 € (obligatoire)</td></tr>
+              <tr><td>Parking Brussels Expo (~12 €/j × 3–4 j)</td><td class="num">~36 – 48 € (~18–24 €/p.)</td></tr>
+              <tr><td>Nord / Lille ↔ Bruxelles (~110 km A/R)</td><td class="num">~30 – 50 € (~15–25 €/p.)</td></tr>
+              <tr><td>Paris ↔ Bruxelles (~310 km A/R)</td><td class="num">~100 – 140 € (~50–70 €/p.)</td></tr>
+              <tr><td>Lyon ↔ Bruxelles (~700 km A/R)</td><td class="num">~220 – 280 € (~110–140 €/p.)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Sur place & Camping Duo</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Référence (Festival / Wave 3)</th>
+                <th class="num">Tarif indicatif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Camping Duo Classic (pour 2 / par pers.)</td><td class="num">~108 € (~54 €/pers.)</td></tr>
+              <tr><td>Camping Duo Premium (pour 2 / par pers.)</td><td class="num">~162 € (~81 €/pers.)</td></tr>
+              <tr><td>Bière / Soft sur les scènes</td><td class="num">~3,50 – 4,50 €</td></tr>
+              <tr><td>Cocktails / alcool fort</td><td class="num">~7 – 12 €</td></tr>
+              <tr><td>Repas food-truck / snack (options végé/vegan)</td><td class="num">~10 – 15 €</td></tr>
+              <tr><td>Casier (Locker 3 jours, partageable à 2)</td><td class="num">~25 – 30 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3 : INFOS OFFICIELLES & VOITURE -->
+    <section id="tab-infos" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Horaires officiels 2026 – 2027</h2>
+          <table>
+            <tbody>
+              <tr><td><strong>Mercredi 30 déc. 2026</strong></td><td class="num">Portes 17h30 · Musique 18h00 – 06h00</td></tr>
+              <tr><td><strong>Jeudi 31 déc. 2026</strong></td><td class="num">Portes 17h00 · Musique 18h00 – 06h00</td></tr>
+              <tr><td><strong>Vendredi 1er janv. 2027</strong></td><td class="num">Portes 17h00 · Musique 18h00 – 05h00</td></tr>
+              <tr><td><strong>Dernière entrée</strong></td><td class="num">03h00 chaque nuit</td></tr>
+              <tr><td><strong>Camping Indoor</strong></td><td class="num">30 déc. 12h00 → 2 janv. 14h00</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Lieu :</strong> Brussels Expo (Place de Belgique 1, 1020 Bruxelles), 5 scènes indoor reliées au camping par un couloir intérieur chauffé.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Voiture : LEZ Bruxelles & Parking</h2>
+          <ul class="clean-list">
+            <li><strong>Zone Basses Émissions (LEZ) :</strong> Brussels Expo est dans la LEZ (active 24h/24 avec caméras).</li>
+            <li><strong>Enregistrement obligatoire et 100% gratuit :</strong> toute plaque étrangère (hors Pays-Bas) doit être enregistrée sur <strong>lez.brussels</strong> avant d'entrer (sinon <strong>350 € d'amende</strong>).</li>
+            <li><strong>Vérifier la norme Euro :</strong> faites la simulation sur <code>lez.brussels</code> avec la carte grise (ex. anciens diesels Euro 5 interdits → sinon Park & Ride hors du Ring R0 + métro).</li>
+            <li><strong>Parking :</strong> Parking C et parkings officiels Brussels Expo (~12 €/événement/jour). Gardez le coffre vide en apparence (rien de visible).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Camping Duo : Classic vs Premium</h2>
+          <ul class="clean-list">
+            <li><strong>Tente non fournie</strong> : apportez votre propre <strong>tente autoportante 2 places</strong> (sol dur, pas de sardines).</li>
+            <li><strong>Inclus partout :</strong> halls chauffés, douches chaudes gratuites, eau potable, bornes de recharge téléphone, connexion directe aux scènes.</li>
+            <li><strong>Classic :</strong> accès standard aux halls du camping.</li>
+            <li><strong>Premium :</strong> zone moins encombrée, sanitaires privés et accès rapide vers le festival.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Eau, Food, Casiers & Entrées</h2>
+          <ul class="clean-list">
+            <li><strong>Âge & entrées :</strong> 16+ strict (contrôle ID). Pass multi-jours + bracelet camping = entrées/sorties libres (pratique pour aller à la voiture).</li>
+            <li><strong>Eau gratuite :</strong> apportez une <strong>bouteille plastique vide</strong> et remplissez-la aux fontaines d'eau potable (l'eau des lavabos WC n'est <em>pas</em> potable). <strong>Camelbaks interdits.</strong></li>
+            <li><strong>Paiement :</strong> carte bancaire sans contact acceptée partout + carte Cashless préchargeable en ligne.</li>
+            <li><strong>Casiers & Bagages :</strong> lockers payants sur place (gratuits en VIP) ; sacs souples conseillés (valises rigides ralentissent la fouille).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      {
+        id: "voiture",
+        title: "1. Voiture & Route (avant le départ)",
+        campingOnly: false,
+        items: [
+          { id: "car1", text: "Enregistrement gratuit sur lez.brussels", note: "Obligatoire pour plaques étrangères (sinon 350 € d'amende)" },
+          { id: "car2", text: "Vérifier norme Euro + repérer Parking C / P+R", note: "Simulation gratuite sur lez.brussels avec la carte grise" },
+          { id: "car3", text: "Permis + carte grise + assurance + constat", note: "" },
+          { id: "car4", text: "Gilet jaune + triangle", note: "Dans l'habitacle" },
+          { id: "car5", text: "Grattoir pare-brise + bombe dégivrante", note: "Météo fin décembre" },
+          { id: "car6", text: "Chargeur allume-cigare + câble + support téléphone", note: "Pour le GPS" },
+          { id: "car7", text: "Éthylotest", note: "Pour le retour le 2 janvier" }
+        ]
+      },
+      {
+        id: "papiers",
+        title: "2. Papiers, billets & paiement (à deux)",
+        campingOnly: false,
+        items: [
+          { id: "p1", text: "Pièce d'identité ou passeport (chacun)", note: "Contrôle strict à l'entrée (16+)" },
+          { id: "p2", text: "Vos 2 Billets festival hors ligne", note: "Sur les 2 téléphones + captures d'écran" },
+          { id: "p3", text: "Billet Camping Indoor Duo", note: "Partagé sur les 2 téléphones" },
+          { id: "p4", text: "App officielle FCKNYE installée", note: "Horaires des 5 scènes et plan" },
+          { id: "p5", text: "Carte bancaire sans contact + un peu de liquide", note: "CB acceptée partout aux bars/food" },
+          { id: "p6", text: "Carte / QR Cashless préchargé", note: "Évite la file sur place" },
+          { id: "p7", text: "Carte Vitale + CEAM + mutuelle", note: "Couverture santé en Belgique" }
+        ]
+      },
+      {
+        id: "scene",
+        title: "3. Petit sac pour les scènes",
+        campingOnly: false,
+        items: [
+          { id: "s1", text: "Sac banane ou petit sac compact", note: "Léger pour danser" },
+          { id: "s2", text: "Bouchons d'oreilles de concert (×2 paires)", note: "Indispensables sur 3 nuits" },
+          { id: "s3", text: "Bouteille plastique VIDE (chacun)", note: "Fontaines d'eau gratuites — Camelbaks interdits !" },
+          { id: "s4", text: "Batterie externe compacte + câble court", note: "" },
+          { id: "s5", text: "Mouchoirs + mini gel hydro + lingettes", note: "" },
+          { id: "s6", text: "Chewing-gums / pastilles + stick lèvres", note: "" }
+        ]
+      },
+      {
+        id: "vetements",
+        title: "4. Vêtements (chaud dedans / froid & pluie dehors)",
+        campingOnly: false,
+        items: [
+          { id: "v1", text: "3 à 4 tenues légères pour danser", note: "Halls chauffés" },
+          { id: "v2", text: "Tenue spéciale Réveillon (31 déc.)", note: "Accessoires festifs" },
+          { id: "v3", text: "Tenue confortable pour dormir / se poser", note: "Jogging léger / t-shirt / short" },
+          { id: "v4", text: "1 pull / sweat confortable", note: "Pour le matin et la zone repos" },
+          { id: "v5", text: "Sous-vêtements & chaussettes (4 jours + rechange)", note: "" },
+          { id: "v6", text: "Baskets déjà portées et confortables", note: "3 nuits debout à marcher/danser" },
+          { id: "v7", text: "Claquettes / tongs (1 paire chacun)", note: "Pour les douches chaudes et la tente" },
+          { id: "v8", text: "Manteau chaud + bonnet + gants", note: "Trajets extérieurs fin décembre" },
+          { id: "v9", text: "Veste imperméable / K-Way léger", note: "Parapluies interdits sur le site !" }
+        ]
+      },
+      {
+        id: "hygiene",
+        title: "5. Hygiène, santé & trousse commune",
+        campingOnly: false,
+        items: [
+          { id: "h1", text: "Serviette microfibre (1 chacun)", note: "Sèche vite et compacte" },
+          { id: "h2", text: "1 dentifrice + 2 brosses à dents avec capuchon", note: "À partager" },
+          { id: "h3", text: "1 gel douche / shampoing 2-en-1 (plastique)", note: "À partager — pas de verre" },
+          { id: "h4", text: "Lingettes corps/visage + lingettes hygiéniques", note: "Très pratiques en camping" },
+          { id: "h5", text: "Protections perso (trousse de toilette)", note: "À glisser chacun dans sa trousse" },
+          { id: "h6", text: "Déodorant stick/bille + atomiseur plastique", note: "Pas de flacon parfum en verre" },
+          { id: "h7", text: "Petite trousse pratique (brosse, élastiques, miroir plastique)", note: "+ crème hydratante / démaquillant" },
+          { id: "h8", text: "Pharmacie commune : Doliprane, pansements, Compeed", note: "+ pastilles gorge, électrolytes, sérum phy, Spasfon" }
+        ]
+      },
+      {
+        id: "elec",
+        title: "6. Électronique",
+        campingOnly: false,
+        items: [
+          { id: "e1", text: "2 téléphones + 2 chargeurs secteur", note: "Bornes de charge dispo au camping" },
+          { id: "e2", text: "2 batteries externes bien chargées + câbles", note: "Ne pas dépendre que des bornes" },
+          { id: "e3", text: "Écouteurs", note: "" }
+        ]
+      },
+      {
+        id: "camping",
+        title: "7. Camping Indoor Duo (même tente)",
+        campingOnly: true,
+        items: [
+          { id: "c1", text: "1 Tente autoportante format 2 places", note: "Obligatoire (sol dur, pas de sardines, taille Duo)" },
+          { id: "c2", text: "1 Matelas gonflable 2 places + drap-housse", note: "Beaucoup plus confortable sur du plastique" },
+          { id: "c3", text: "1 Pompe manuelle ou à piles", note: "Pas de prise secteur à côté des tentes" },
+          { id: "c4", text: "1 Couette / duvet 2 places + 2 oreillers", note: "Hall chauffé (duvet léger/moyen suffisant)" },
+          { id: "c5", text: "2 Masques de nuit + 2 paires de boules Quies", note: "Lumières et bruit ambiant du hall" },
+          { id: "c6", text: "1 Petite lampe de tente ou guirlande LED à piles", note: "Plus pratique que le flash du téléphone" },
+          { id: "c7", text: "Sacs de voyage souples (pas de valise rigide)", note: "Ralentit la fouille à l'entrée" },
+          { id: "c8", text: "1 Petit cadenas pour fermer la tente", note: "Objets de valeur dans un locker sur place" },
+          { id: "c9", text: "2 sacs plastique / tote bags (linge sale + rangement)", note: "Garde la tente organisée à deux" },
+          { id: "c10", text: "Snacks secs + canettes autorisées au camping", note: "0 verre, 0 alcool > 15°" }
+        ]
+      }
+    ];
+
+    const SCENARIOS = {
+      eco: {
+        label: "Mode Éco",
+        carAndParking: 68,
+        onSite: 115,
+        remainingNoCamp: 183,
+        remainingWithCamp: 237,
+        breakdown: { billet: 179, hebergement: 54, trajet: 50, parking: 18, materiel: 0, courses: 20, cashless: 80, imprevus: 15 },
+        details: "Snacks apportés + 1 repas/j + 3–4 consos/nuit + locker partagé"
+      },
+      confort: {
+        label: "Mode Confort",
+        carAndParking: 94,
+        onSite: 220,
+        remainingNoCamp: 314,
+        remainingWithCamp: 368,
+        breakdown: { billet: 179, hebergement: 54, trajet: 70, parking: 24, materiel: 0, courses: 25, cashless: 170, imprevus: 25 },
+        details: "2 repas/j + 5–7 consos/nuit + locker partagé + marge confort"
+      },
+      large: {
+        label: "Mode Large",
+        carAndParking: 124,
+        onSite: 380,
+        remainingNoCamp: 504,
+        remainingWithCamp: 585,
+        breakdown: { billet: 179, hebergement: 81, trajet: 100, parking: 24, materiel: 0, courses: 20, cashless: 290, imprevus: 70 },
+        details: "Camping Premium Duo + repas complets + cocktails/tournées + merch"
+      }
+    };
+
+    const BUDGET_ROWS = [
+      { key: "billet", label: "Billets festival (Pass 3 jours — par pers.)" },
+      { key: "hebergement", label: "Camping Indoor Duo (÷ 2 pers.)" },
+      { key: "trajet", label: "Carburant + péages A/R (÷ 2 pers.)" },
+      { key: "parking", label: "Parking Brussels Expo ~12 €/j (÷ 2 pers.)" },
+      { key: "materiel", label: "Matériel manquant (tente, matelas 2p, powerbank…)" },
+      { key: "courses", label: "Courses avant entrée (snacks, canettes)" },
+      { key: "cashless", label: "Dépenses sur place (CB / Cashless : repas, verres, locker)" },
+      { key: "imprevus", label: "Marge imprévus / merch" }
+    ];
+
+    const STORAGE_KEY = "fcknye_planner_v3";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: "light",
+        checked: {},
+        customItems: [],
+        filter: "all",
+        includeCamping: true,
+        scenario: "confort",
+        budget: {
+          values: { ...SCENARIOS.confort.breakdown },
+          paid: { billet: true }
+        }
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Mode clair" : "Mode sombre";
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function getMergedCategories() {
+      return DEFAULT_CATEGORIES
+        .filter(c => state.includeCamping || !c.campingOnly)
+        .map(cat => ({
+          ...cat,
+          items: [
+            ...cat.items,
+            ...state.customItems.filter(ci => ci.cat === cat.id)
+          ]
+        }));
+    }
+
+    function populateCatSelect() {
+      const sel = document.getElementById("newItemCat");
+      sel.innerHTML = "";
+      DEFAULT_CATEGORIES.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.title;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderChecklist() {
+      const cats = getMergedCategories();
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = "";
+
+      let total = 0;
+      let doneCount = 0;
+
+      cats.forEach(cat => {
+        cat.items.forEach(it => {
+          total++;
+          if (state.checked[it.id]) doneCount++;
+        });
+      });
+
+      cats.forEach(cat => {
+        const visibleItems = cat.items.filter(it => {
+          const isDone = !!state.checked[it.id];
+          if (state.filter === "todo") return !isDone;
+          if (state.filter === "done") return isDone;
+          return true;
+        });
+
+        const catDone = cat.items.filter(it => state.checked[it.id]).length;
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const h2 = document.createElement("h2");
+        h2.innerHTML = `<span>${cat.title}</span><span class="pill ${catDone === cat.items.length && cat.items.length > 0 ? "ok" : ""}">${catDone}/${cat.items.length}</span>`;
+        card.appendChild(h2);
+
+        if (visibleItems.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "subtitle";
+          empty.textContent = "Aucun élément dans ce filtre.";
+          card.appendChild(empty);
+        } else {
+          const ul = document.createElement("ul");
+          ul.className = "checklist";
+          visibleItems.forEach(it => {
+            const isDone = !!state.checked[it.id];
+            const li = document.createElement("li");
+            li.className = "check-item" + (isDone ? " done" : "");
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.id = "cb_" + it.id;
+            cb.checked = isDone;
+            cb.addEventListener("change", () => {
+              state.checked[it.id] = cb.checked;
+              saveState();
+              renderChecklist();
+            });
+
+            const lbl = document.createElement("label");
+            lbl.htmlFor = cb.id;
+            lbl.innerHTML = `<strong>${escapeHtml(it.text)}</strong>${it.note ? `<span class="note">${escapeHtml(it.note)}</span>` : ""}`;
+
+            li.appendChild(cb);
+            li.appendChild(lbl);
+
+            if (it.custom) {
+              const del = document.createElement("button");
+              del.type = "button";
+              del.className = "del-btn";
+              del.title = "Supprimer";
+              del.textContent = "✕";
+              del.addEventListener("click", () => {
+                state.customItems = state.customItems.filter(x => x.id !== it.id);
+                delete state.checked[it.id];
+                saveState();
+                renderChecklist();
+              });
+              li.appendChild(del);
+            }
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+
+        grid.appendChild(card);
+      });
+
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${doneCount} / ${total} éléments prêts`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        saveState();
+        renderChecklist();
+      });
+    });
+
+    const toggleCampingBtn = document.getElementById("toggleCampingBtn");
+    function updateCampingBtn() {
+      toggleCampingBtn.classList.toggle("active", state.includeCamping);
+      toggleCampingBtn.textContent = state.includeCamping ? "Camping Indoor Duo inclus" : "Hors camping (Hôtel/Airbnb)";
+    }
+    toggleCampingBtn.addEventListener("click", () => {
+      state.includeCamping = !state.includeCamping;
+      updateCampingBtn();
+      saveState();
+      renderChecklist();
+    });
+
+    document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+      state.checked = {};
+      saveState();
+      renderChecklist();
+    });
+
+    document.getElementById("addItemForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("newItemInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const cat = document.getElementById("newItemCat").value;
+      state.customItems.push({ id: "u_" + Date.now(), cat, text, note: "Ajout perso", custom: true });
+      input.value = "";
+      saveState();
+      renderChecklist();
+    });
+
+    function renderScenario() {
+      const sc = SCENARIOS[state.scenario] || SCENARIOS.confort;
+      document.getElementById("activeScenarioLabel").textContent = sc.label;
+      document.querySelectorAll("[data-scenario]").forEach(b => {
+        b.classList.toggle("active", b.dataset.scenario === state.scenario);
+      });
+      document.getElementById("scenarioSummary").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Voiture + Parking / pers.</div>
+          <div class="stat-value">~${sc.carAndParking} €</div>
+          <div class="stat-sub">Carburant/péages + Parking C (~${sc.carAndParking * 2} € à 2)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sur place (3 nuits) / pers.</div>
+          <div class="stat-value">~${sc.onSite} €</div>
+          <div class="stat-sub">${sc.details}</div>
+        </div>
+        <div class="stat-card highlight">
+          <div class="stat-label">Reste à prévoir / pers.</div>
+          <div class="stat-value">~${sc.remainingNoCamp} €</div>
+          <div class="stat-sub">Hors places déjà payées (+${sc.breakdown.hebergement} € si camping à payer)</div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-scenario]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.scenario = btn.dataset.scenario;
+        saveState();
+        renderScenario();
+      });
+    });
+
+    document.getElementById("applyScenarioBtn").addEventListener("click", () => {
+      const sc = SCENARIOS[state.scenario] || SCENARIOS.confort;
+      state.budget.values = { ...sc.breakdown };
+      saveState();
+      renderPersonalBudget();
+    });
+
+    function renderPersonalBudget() {
+      const tbody = document.getElementById("personalBudgetBody");
+      tbody.innerHTML = "";
+
+      BUDGET_ROWS.forEach(row => {
+        const val = Number(state.budget.values[row.key] ?? 0);
+        const isPaid = !!state.budget.paid[row.key];
+
+        const tr = document.createElement("tr");
+        const tdLabel = document.createElement("td");
+        tdLabel.textContent = row.label;
+
+        const tdPaid = document.createElement("td");
+        tdPaid.style.textAlign = "center";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "paid-check";
+        cb.checked = isPaid;
+        cb.addEventListener("change", () => {
+          state.budget.paid[row.key] = cb.checked;
+          saveState();
+          updateBudgetTotals();
+        });
+        tdPaid.appendChild(cb);
+
+        const tdVal = document.createElement("td");
+        tdVal.className = "num";
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = "0";
+        inp.step = "1";
+        inp.className = "budget-input";
+        inp.value = val;
+        inp.addEventListener("input", () => {
+          state.budget.values[row.key] = Math.max(0, Number(inp.value) || 0);
+          saveState();
+          updateBudgetTotals();
+        });
+        tdVal.appendChild(inp);
+
+        tr.appendChild(tdLabel);
+        tr.appendChild(tdPaid);
+        tr.appendChild(tdVal);
+        tbody.appendChild(tr);
+      });
+
+      updateBudgetTotals();
+    }
+
+    function updateBudgetTotals() {
+      let total = 0;
+      let paid = 0;
+      BUDGET_ROWS.forEach(row => {
+        const val = Math.max(0, Number(state.budget.values[row.key] ?? 0));
+        total += val;
+        if (state.budget.paid[row.key]) paid += val;
+      });
+      const remaining = Math.max(0, total - paid);
+      document.getElementById("totalGlobalVal").textContent = `${total} €`;
+      document.getElementById("totalPaidVal").textContent = `${paid} €`;
+      document.getElementById("totalRemainingVal").textContent = `${remaining} €`;
+      document.getElementById("totalRemainingTwoVal").textContent = `${remaining * 2} €`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    applyTheme();
+    populateCatSelect();
+    document.querySelectorAll("[data-filter]").forEach(b => {
+      b.classList.toggle("active", b.dataset.filter === state.filter);
+    });
+    updateCampingBtn();
+    renderChecklist();
+    renderScenario();
+    renderPersonalBudget();
+  </script>
+</body>
+</html>
