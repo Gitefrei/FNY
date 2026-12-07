@@ -1,16 +1,16 @@
-# Checklist FCKNYE Festival — À deux en Camping Solo (30 déc. 2026 – 2 jan. 2027)
+# Checklist FCKNYE Festival — À deux en Camping Pass Solo (30 déc. 2026 – 2 jan. 2027)
 
-> **Infos officielles FCKNYE (Brussels Expo, 5 scènes indoor)**
+> **Infos officielles FCKNYE (Brussels Expo, 5 scènes indoor : *Count:Down*, *The Box*, *Bazaar*, *Loud Machine*, *Resolution*)**
 > - **Festival** : 30 déc. (portes 17h30, 18h–06h) · 31 déc. (portes 17h00, 18h–06h) · 1er janv. (portes 17h00, 18h–05h). Dernière entrée à **03h00**.
 > - **Camping Indoor (chauffé)** : du **30 déc. 12h00** au **2 janv. 14h00**, relié directement aux scènes par un couloir intérieur.
-> - **2× Camping Solo, 1 tente partagée** : vous avez chacun votre billet **Camping Solo** (vérifiez d'être tous les 2 en Classic ou tous les 2 en Premium pour accéder au même hall) et vous vous installez ensemble sous **1 tente autoportante 2 places** (non fournie).
-> - **Âge** : 16+ strict avec contrôle d'identité. Pass multi-jours + bracelet camping = entrées/sorties libres.
+> - **Règle officielle 2× Camping Pass Solo vs Pass Duo** : chaque pack correspond à **1 emplacement pour 1 tente** (Solo = 1 pers. / 1 petite tente ; Duo = 2 pers. / 1 tente 2 places). Aucune conversion automatique Solo → Duo n'est prévue par la FAQ : **à confirmer auprès du support FCKNYE** si vous souhaitez partager 1 seule tente 2 places (sinon, plan B : 2 tentes 1 place). Vérifiez que vos 2 Pass Solo sont dans la même gamme (**Classic** ou **Premium**).
+> - **Âge & Services** : 16+ strict (ID obligatoire) · Douches chaudes & eau potable gratuites au camping · Poste médical **Croix-Rouge**, stand prévention **Modus Fiesta**, stand **Awareness**.
 
 ---
 
 ## 1. Voiture & Route vers Bruxelles (À faire avant le départ)
-- [ ] **Enregistrement gratuit obligatoire sur [lez.brussels](https://lez.brussels)** (Brussels Expo est dans la Zone Basses Émissions 24h/24 : toute plaque étrangère hors Pays-Bas doit être enregistrée gratuitement avant d'entrer, sinon **amende de 350 €** ! Vérifier aussi la norme Euro du véhicule)
-- [ ] **Réservation / repérage parking** (Parking C ou parkings officiels Brussels Expo ~12 €/jour, ou P+R hors Ring si voiture non éligible LEZ)
+- [ ] **Enregistrement gratuit obligatoire sur [lez.brussels](https://www.lez.brussels/)** (toute plaque étrangère hors Pays-Bas doit être enregistrée gratuitement — valable **5 ans**, avant d'entrer ou sous 5 jours — **même si la voiture est conforme**. Amendes officielles : **150 €** si conforme non enregistré, **350 €** si non conforme sans Pass Journée, **25 €** si erreur d'enregistrement)
+- [ ] **Vérifier norme Euro + repérer Parking C / P+R** (si non conforme : **Pass Journée LEZ 35 €/jour**, max 24/an après enregistrement, ou P+R hors Ring R0 + métro ; Parking C ouvert **10h00–03h00** les jours du festival, ticket 24h)
 - [ ] **Permis de conduire + carte grise + attestation d'assurance + constat**
 - [ ] **Gilet jaune + triangle** (accessibles dans l'habitacle)
 - [ ] **Grattoir pare-brise + bombe dégivrante** (fin décembre en Belgique)
@@ -20,7 +20,8 @@
 ## 2. Papiers, billets & paiement (pour tous les deux)
 - [ ] **Pièce d'identité ou passeport** en cours de validité (pour chacun — contrôle strict 16+)
 - [ ] **Billet festival individuel** téléchargé hors ligne sur chaque téléphone (+ captures d'écran)
-- [ ] **Billet Camping Indoor Solo** (chacun le sien — vérifiez la même gamme Classic ou Premium)
+- [ ] **Billet Camping Pass Solo** (chacun le sien — vérifiez la même gamme Classic ou Premium)
+- [ ] **Confirmations de réservations** (billets, camping, parking, LEZ + réponse support FCKNYE pour le partage de tente)
 - [ ] **App officielle FCKNYE** installée (horaires des 5 scènes et plan)
 - [ ] **Carte bancaire sans contact** + un peu de liquide en secours
 - [ ] **Carte / QR Cashless** préchargé en ligne (ou CB directe aux bars/stands)
@@ -55,6 +56,7 @@
 - [ ] **Déodorant stick / bille** (chacun le sien, sans aérosol ni flacon verre) + **atomiseur parfum en plastique** (pas de verre !)
 - [ ] **Petite trousse pratique** : peigne/brosse, élastiques à cheveux, miroir en plastique, crème hydratante, cotons/démaquillant
 - [ ] **Trousse pharmacie commune** : Doliprane/ibuprofène, pansements + **Compeed anti-ampoules**, pastilles gorge, électrolytes/vitamines, sérum physiologique, Spasfon/pansement gastrique
+- [ ] **Médicaments personnels (+ ordonnance si nécessaire)**
 
 ### Individuel
 - [ ] **Serviette microfibre** (1 chacun, sèche vite)
@@ -65,19 +67,19 @@
 - [ ] **2 batteries externes (powerbanks)** bien chargées + câbles USB-C / Lightning
 - [ ] **Écouteurs**
 
-## 7. Camping Indoor (2× Solo, 1 tente partagée)
+## 7. Camping Indoor (2× Pass Solo — partage de tente à confirmer)
 > Sol dur en intérieur : pas de sardines, et pas besoin d'équipement grand froid. **Les valises rigides sont déconseillées** (ralentissent la fouille).
-- [ ] **1 Tente autoportante format 2 places** (*obligatoire* : il est interdit de dormir sans tente à même le sol ; posez-la ensemble sur vos emplacements Solo)
-- [ ] **1 Matelas gonflable 2 places** (ou 2 matelas 1 place collés) + **drap-housse 2 places** (beaucoup plus agréable sur du plastique)
-- [ ] **1 Pompe manuelle ou à piles** (ne pas compter sur une prise secteur à côté de la tente)
-- [ ] **1 Couette / duvet 2 places** (ou 2 duvets zippables ensemble) + **2 oreillers** (gonflables ou petits coussins)
+- [ ] **Tente autoportante conforme au règlement** (*obligatoire* : interdit de dormir sans tente à même le sol ; officiellement 1 Pass Solo = 1 tente 1p — **confirmez avec le support FCKNYE** si vous posez 1 tente 2 places ensemble, sinon 2 tentes 1 place)
+- [ ] **Matelas gonflable + drap-housse** (adapté à la tente choisie : 1× 2p ou 2× 1p)
+- [ ] **1 Pompe manuelle ou à piles** (ne pas compter sur une prise secteur à côté des tentes)
+- [ ] **Sac(s) de couchage / couette + 2 oreillers** (hall chauffé : duvet léger/moyen suffisant)
 - [ ] **2 Masques de nuit + 2 paires de boules Quies en mousse** (lumières et bruit ambiant dans le hall)
 - [ ] **1 Petite lampe de tente ou guirlande LED à piles** (plus pratique que le flash du téléphone)
 - [ ] **Sacs de voyage souples / gros sacs à dos** (éviter les valises rigides à roulettes)
 - [ ] **1 Petit cadenas** pour fermer la tente (laisser les objets de valeur dans un **casier/locker** sur place)
 - [ ] **2 grands sacs plastique / tote bags** (1 pour le linge sale, 1 pour garder vos affaires rangées dans la tente)
 - [ ] **Snacks secs pour 2** (barres céréales, fruits secs, biscuits, compotes en gourde)
-- [ ] **Boissons pour la zone camping** (uniquement en canettes/plastique ≤ 33 cl dans les limites du règlement camping : **0 verre**, **0 alcool > 15°**)
+- [ ] **Boissons pour la zone camping** (officiel : max **6 canettes de bière 33 cl** + **6 canettes/bouteilles plastique soft ou energy 33 cl** par pers. ; **0 verre**, **0 alcool > 15°**, pas de fûts)
 
 ---
 
