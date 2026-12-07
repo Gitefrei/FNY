@@ -116,7 +116,7 @@
       <div class="card">
         <h2>
           Calculateur perso (par personne)
-          <button class="btn-ghost" id="applyScenarioBtn" type="button">Charger le profil sélectionné</button>
+          <button class="btn-ghost" id="applyScenarioBtn" type="button">Réinitialiser sur le profil sélectionné</button>
         </h2>
         <table>
           <thead>
@@ -837,8 +837,10 @@
     document.querySelectorAll("[data-scenario]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.scenario = btn.dataset.scenario;
+        state.budget.values = { ...SCENARIOS[state.scenario].breakdown };
         saveState();
         renderScenario();
+        renderPersonalBudget();
       });
     });
 
