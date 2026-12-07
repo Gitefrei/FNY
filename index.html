@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FCKNYE Festival — Checklist Duo, Budget & Infos</title>
+  <title>FCKNYE Festival — Préparation à deux, Budget & Infos</title>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -463,7 +463,7 @@
     <header>
       <div class="title-block">
         <h1>FCKNYE Festival — Préparation à deux</h1>
-        <p class="subtitle">Brussels Expo · 30 déc. 2026 – 2 jan. 2027 · Voiture & Camping Indoor Duo</p>
+        <p class="subtitle">Brussels Expo · 30 déc. 2026 – 2 jan. 2027 · Voiture &amp; Camping Indoor (2× Solo, 1 tente)</p>
       </div>
       <div class="header-actions">
         <button class="btn-ghost" id="themeBtn" type="button">Mode sombre</button>
@@ -479,7 +479,7 @@
     <!-- PANEL 1 : CHECKLIST -->
     <section id="tab-checklist" class="panel active">
       <div class="alert-warn">
-        <strong>Rappels importants :</strong> En voiture étrangère, l'enregistrement gratuit sur <strong>lez.brussels</strong> est obligatoire avant d'arriver à Brussels Expo (sinon 350 € d'amende). Côté tente, un <em>Pack Camping Duo</em> couvre <strong>1 emplacement pour 1 tente 2 places</strong> (tente autoportante obligatoire, non fournie).
+        <strong>Rappels importants :</strong> En voiture étrangère, l'enregistrement gratuit sur <strong>lez.brussels</strong> est obligatoire avant d'arriver à Brussels Expo (sinon 350 € d'amende). Côté camping, vous avez chacun un <strong>Camping Solo</strong> : vérifiez d'être tous les deux dans la même gamme (Classic ou Premium) et arrivez ensemble pour partager <strong>1 seule tente autoportante 2 places</strong> (non fournie).
       </div>
 
       <div class="card">
@@ -500,7 +500,7 @@
             <button class="chip" data-filter="done" type="button">Dans le sac</button>
           </div>
           <div class="filter-group">
-            <button class="chip active" id="toggleCampingBtn" type="button">Camping Indoor Duo inclus</button>
+            <button class="chip active" id="toggleCampingBtn" type="button">Camping Indoor inclus</button>
           </div>
         </div>
 
@@ -532,7 +532,7 @@
     <section id="tab-budget" class="panel">
       <div class="card">
         <h2>
-          Estimation par profil (par personne · places déjà achetées)
+          Estimation par profil (par personne · billets &amp; camping déjà payés)
           <span class="pill accent" id="activeScenarioLabel">Confort</span>
         </h2>
         <div class="filter-group" style="margin-bottom:14px;">
@@ -542,7 +542,7 @@
         </div>
         <div class="summary-cards" id="scenarioSummary"></div>
         <div class="tip-box">
-          <strong>À deux en voiture :</strong> Les frais de route, le parking (~12 €/j à Parking C) et le casier (~25–30 € sur 3 jours) se divisent par deux. Si votre pack Camping Duo est déjà pris avec vos places, cochez aussi « Camping Indoor Duo » comme payé ci-dessous.
+          <strong>À deux en voiture :</strong> Les frais de route, le parking (~12 €/j à Parking C) et le casier (~25–30 € sur 3 jours) se divisent par deux. Vos billets festival individuels et vos 2 Camping Solo sont déjà cochés comme payés ci-dessous.
         </div>
       </div>
 
@@ -606,7 +606,7 @@
         </div>
 
         <div class="card">
-          <h2>Sur place & Camping Duo</h2>
+          <h2>Sur place &amp; Camping Solo (référence)</h2>
           <table>
             <thead>
               <tr>
@@ -615,8 +615,8 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Camping Duo Classic (pour 2 / par pers.)</td><td class="num">~108 € (~54 €/pers.)</td></tr>
-              <tr><td>Camping Duo Premium (pour 2 / par pers.)</td><td class="num">~162 € (~81 €/pers.)</td></tr>
+              <tr><td>Camping Solo Classic (par pers.)</td><td class="num">~56 €</td></tr>
+              <tr><td>Camping Solo Premium (par pers.)</td><td class="num">~84 €</td></tr>
               <tr><td>Bière / Soft sur les scènes</td><td class="num">~3,50 – 4,50 €</td></tr>
               <tr><td>Cocktails / alcool fort</td><td class="num">~7 – 12 €</td></tr>
               <tr><td>Repas food-truck / snack (options végé/vegan)</td><td class="num">~10 – 15 €</td></tr>
@@ -657,12 +657,12 @@
         </div>
 
         <div class="card">
-          <h2>Camping Duo : Classic vs Premium</h2>
+          <h2>Camping Indoor : 2× Solo sous la même tente</h2>
           <ul class="clean-list">
-            <li><strong>Tente non fournie</strong> : apportez votre propre <strong>tente autoportante 2 places</strong> (sol dur, pas de sardines).</li>
+            <li><strong>1 tente 2 places sur vos emplacements Solo :</strong> chacun a son bracelet Camping Solo (vérifiez d'avoir la même gamme Classic ou Premium pour accéder au même hall) et vous vous installez ensemble sous <strong>1 tente autoportante 2 places</strong> (sol dur, pas de sardines, tente non fournie).</li>
             <li><strong>Inclus partout :</strong> halls chauffés, douches chaudes gratuites, eau potable, bornes de recharge téléphone, connexion directe aux scènes.</li>
-            <li><strong>Classic :</strong> accès standard aux halls du camping.</li>
-            <li><strong>Premium :</strong> zone moins encombrée, sanitaires privés et accès rapide vers le festival.</li>
+            <li><strong>Classic :</strong> accès standard aux halls du camping (~56 €/pers.).</li>
+            <li><strong>Premium :</strong> zone moins encombrée, sanitaires privés et accès rapide vers le festival (~84 €/pers.).</li>
           </ul>
         </div>
 
@@ -701,8 +701,8 @@
         campingOnly: false,
         items: [
           { id: "p1", text: "Pièce d'identité ou passeport (chacun)", note: "Contrôle strict à l'entrée (16+)" },
-          { id: "p2", text: "Vos 2 Billets festival hors ligne", note: "Sur les 2 téléphones + captures d'écran" },
-          { id: "p3", text: "Billet Camping Indoor Duo", note: "Partagé sur les 2 téléphones" },
+          { id: "p2", text: "Billet festival individuel hors ligne (chacun le sien)", note: "Sur chaque téléphone + captures d'écran" },
+          { id: "p3", text: "Billet Camping Indoor Solo (chacun le sien)", note: "Vérifiez la même gamme (Classic/Premium) pour accéder au même hall" },
           { id: "p4", text: "App officielle FCKNYE installée", note: "Horaires des 5 scènes et plan" },
           { id: "p5", text: "Carte bancaire sans contact + un peu de liquide", note: "CB acceptée partout aux bars/food" },
           { id: "p6", text: "Carte / QR Cashless préchargé", note: "Évite la file sur place" },
@@ -765,10 +765,10 @@
       },
       {
         id: "camping",
-        title: "7. Camping Indoor Duo (même tente)",
+        title: "7. Camping Indoor (2× Solo, 1 tente partagée)",
         campingOnly: true,
         items: [
-          { id: "c1", text: "1 Tente autoportante format 2 places", note: "Obligatoire (sol dur, pas de sardines, taille Duo)" },
+          { id: "c1", text: "1 Tente autoportante format 2 places", note: "Obligatoire (sol dur, pas de sardines) — posée ensemble sur vos emplacements Solo" },
           { id: "c2", text: "1 Matelas gonflable 2 places + drap-housse", note: "Beaucoup plus confortable sur du plastique" },
           { id: "c3", text: "1 Pompe manuelle ou à piles", note: "Pas de prise secteur à côté des tentes" },
           { id: "c4", text: "1 Couette / duvet 2 places + 2 oreillers", note: "Hall chauffé (duvet léger/moyen suffisant)" },
@@ -788,8 +788,8 @@
         carAndParking: 68,
         onSite: 115,
         remainingNoCamp: 183,
-        remainingWithCamp: 237,
-        breakdown: { billet: 179, hebergement: 54, trajet: 50, parking: 18, materiel: 0, courses: 20, cashless: 80, imprevus: 15 },
+        remainingWithCamp: 239,
+        breakdown: { billet: 179, hebergement: 56, trajet: 50, parking: 18, materiel: 0, courses: 20, cashless: 80, imprevus: 15 },
         details: "Snacks apportés + 1 repas/j + 3–4 consos/nuit + locker partagé"
       },
       confort: {
@@ -797,8 +797,8 @@
         carAndParking: 94,
         onSite: 220,
         remainingNoCamp: 314,
-        remainingWithCamp: 368,
-        breakdown: { billet: 179, hebergement: 54, trajet: 70, parking: 24, materiel: 0, courses: 25, cashless: 170, imprevus: 25 },
+        remainingWithCamp: 370,
+        breakdown: { billet: 179, hebergement: 56, trajet: 70, parking: 24, materiel: 0, courses: 25, cashless: 170, imprevus: 25 },
         details: "2 repas/j + 5–7 consos/nuit + locker partagé + marge confort"
       },
       large: {
@@ -806,15 +806,15 @@
         carAndParking: 124,
         onSite: 380,
         remainingNoCamp: 504,
-        remainingWithCamp: 585,
-        breakdown: { billet: 179, hebergement: 81, trajet: 100, parking: 24, materiel: 0, courses: 20, cashless: 290, imprevus: 70 },
-        details: "Camping Premium Duo + repas complets + cocktails/tournées + merch"
+        remainingWithCamp: 588,
+        breakdown: { billet: 179, hebergement: 84, trajet: 100, parking: 24, materiel: 0, courses: 20, cashless: 290, imprevus: 70 },
+        details: "Camping Solo Premium + repas complets + cocktails/tournées + merch"
       }
     };
 
     const BUDGET_ROWS = [
-      { key: "billet", label: "Billets festival (Pass 3 jours — par pers.)" },
-      { key: "hebergement", label: "Camping Indoor Duo (÷ 2 pers.)" },
+      { key: "billet", label: "Billet festival individuel (Pass 3 jours — par pers.)" },
+      { key: "hebergement", label: "Camping Indoor Solo (par pers.)" },
       { key: "trajet", label: "Carburant + péages A/R (÷ 2 pers.)" },
       { key: "parking", label: "Parking Brussels Expo ~12 €/j (÷ 2 pers.)" },
       { key: "materiel", label: "Matériel manquant (tente, matelas 2p, powerbank…)" },
@@ -823,13 +823,27 @@
       { key: "imprevus", label: "Marge imprévus / merch" }
     ];
 
-    const STORAGE_KEY = "fcknye_planner_v3";
+    const STORAGE_KEY = "fcknye_planner_v4";
     let state = loadState();
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
+        const prev = localStorage.getItem("fcknye_planner_v3");
+        if (prev) {
+          const parsed = JSON.parse(prev);
+          const sc = SCENARIOS[parsed.scenario] || SCENARIOS.confort;
+          const prevHeb = parsed.budget?.values?.hebergement;
+          const migratedHeb = (prevHeb === 54 || prevHeb === 81 || prevHeb == null) ? sc.breakdown.hebergement : prevHeb;
+          return {
+            ...parsed,
+            budget: {
+              values: { ...sc.breakdown, ...(parsed.budget?.values || {}), hebergement: migratedHeb },
+              paid: { ...(parsed.budget?.paid || {}), billet: true, hebergement: true }
+            }
+          };
+        }
       } catch (e) {}
       return {
         theme: "light",
@@ -840,7 +854,7 @@
         scenario: "confort",
         budget: {
           values: { ...SCENARIOS.confort.breakdown },
-          paid: { billet: true }
+          paid: { billet: true, hebergement: true }
         }
       };
     }
@@ -993,7 +1007,7 @@
     const toggleCampingBtn = document.getElementById("toggleCampingBtn");
     function updateCampingBtn() {
       toggleCampingBtn.classList.toggle("active", state.includeCamping);
-      toggleCampingBtn.textContent = state.includeCamping ? "Camping Indoor Duo inclus" : "Hors camping (Hôtel/Airbnb)";
+      toggleCampingBtn.textContent = state.includeCamping ? "Camping Indoor inclus" : "Hors camping (Hôtel/Airbnb)";
     }
     toggleCampingBtn.addEventListener("click", () => {
       state.includeCamping = !state.includeCamping;
@@ -1040,7 +1054,7 @@
         <div class="stat-card highlight">
           <div class="stat-label">Reste à prévoir / pers.</div>
           <div class="stat-value">~${sc.remainingNoCamp} €</div>
-          <div class="stat-sub">Hors places déjà payées (+${sc.breakdown.hebergement} € si camping à payer)</div>
+          <div class="stat-sub">Billets festival &amp; Camping Solo déjà payés (ref. camping : ~${sc.breakdown.hebergement} €/pers.)</div>
         </div>
       `;
     }

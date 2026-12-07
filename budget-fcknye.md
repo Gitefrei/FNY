@@ -1,6 +1,6 @@
 # Pronostic des dépenses — FCKNYE Festival en Duo & Voiture
 
-> Estimation pour **2 personnes** (3 jours / 3 nuits à **Brussels Expo**, du 30 décembre au 2 janvier), avec **places déjà achetées** et **trajet en voiture**.
+> Estimation pour **2 personnes** (3 jours / 3 nuits à **Brussels Expo**, du 30 décembre au 2 janvier), avec **billets festival + Camping Solo déjà achetés chacun de votre côté** et **trajet en voiture**.
 
 ---
 
@@ -17,15 +17,15 @@
 | **Total sur place / personne** | **115 €** | **220 €** | **380 €** |
 | **Total sur place pour 2** | **230 €** | **440 €** | **760 €** |
 
-### B. Budget Trajet Voiture + Sur place (hors places déjà payées)
+### B. Budget Trajet Voiture + Sur place (hors billets & camping déjà payés)
 | Poste (par personne, base voiture à 2) | Mode Éco | Mode Confort | Mode Large |
 |---|---:|---:|---:|
 | Carburant + péages A/R *(exemple trajet moyen, divisé par 2)* | 50 € | 70 € | 100 € |
 | Parking Brussels Expo (~12 €/jour × 3–4 j, divisé par 2) | 18 € | 24 € | 24 € |
 | Enregistrement LEZ Bruxelles (`lez.brussels`) | 0 € | 0 € | 0 € |
 | Dépenses sur place (3 nuits) | 115 € | 220 € | 380 € |
-| **Reste à prévoir / personne** *(si camping déjà inclus)* | **183 €** | **314 €** | **504 €** |
-| *+ Camping Indoor Duo (si non inclus avec les places)* | *+ 54 €* | *+ 54 €* | *+ 81 €* |
+| **Reste à prévoir / personne** *(billets & Camping Solo déjà payés)* | **183 €** | **314 €** | **504 €** |
+| *Pour info — Camping Indoor Solo déjà payé (réf. Wave 3)* | *~56 €* | *~56 €* | *~84 €* |
 
 ---
 
@@ -46,7 +46,7 @@
 * **Eau** : **gratuite** aux fontaines avec une bouteille plastique vide (*Camelbaks interdits*).
 * **Nourriture** : repas food-truck ~**10 – 15 €** (options végé et vegan disponibles).
 * **Casiers (Lockers)** : ~**25 – 30 €** sur les 3 jours (gratuit avec billet VIP), facile à partager à deux.
-* **Camping Indoor Duo (référence si pas encore pris)** : Classic ~**108 €** (~54 €/pers.) | Premium ~**162 €** (~81 €/pers.). *Attention : la tente autoportante 2 places n'est pas fournie.*
+* **Camping Indoor Solo (référence Wave 3, déjà payé chacun de votre côté)** : Classic ~**56 €/pers.** | Premium ~**84 €/pers.** *Attention : la tente autoportante 2 places n'est pas fournie.*
 
 ---
 
@@ -54,8 +54,8 @@
 
 | Dépense | Déjà payé ? | Pour 2 | Par personne |
 |---|---|---:|---:|
-| Billets festival (Pass 3 jours ×2) | [x] | ___ € | ___ € |
-| Camping Indoor Duo (ou Hôtel) | [ ] | ___ € | ___ € |
+| Billet festival individuel (Pass 3 jours — chacun) | [x] | ___ € | ___ € |
+| Camping Indoor Solo (chacun) | [x] | ___ € | ___ € |
 | Carburant + péages A/R | [ ] | ___ € | ___ € |
 | Parking Brussels Expo (~36–48 €) | [ ] | ___ € | ___ € |
 | Matériel manquant (tente, matelas 2p, etc.) | [ ] | ___ € | ___ € |

@@ -1,9 +1,9 @@
-# Checklist FCKNYE Festival — Mode Duo (30 déc. 2026 – 2 jan. 2027)
+# Checklist FCKNYE Festival — À deux en Camping Solo (30 déc. 2026 – 2 jan. 2027)
 
 > **Infos officielles FCKNYE (Brussels Expo, 5 scènes indoor)**
 > - **Festival** : 30 déc. (portes 17h30, 18h–06h) · 31 déc. (portes 17h00, 18h–06h) · 1er janv. (portes 17h00, 18h–05h). Dernière entrée à **03h00**.
 > - **Camping Indoor (chauffé)** : du **30 déc. 12h00** au **2 janv. 14h00**, relié directement aux scènes par un couloir intérieur.
-> - **Pack Duo** : 1 emplacement pour **2 personnes + 1 tente de taille 2 places** (tente non fournie).
+> - **2× Camping Solo, 1 tente partagée** : vous avez chacun votre billet **Camping Solo** (vérifiez d'être tous les 2 en Classic ou tous les 2 en Premium pour accéder au même hall) et vous vous installez ensemble sous **1 tente autoportante 2 places** (non fournie).
 > - **Âge** : 16+ strict avec contrôle d'identité. Pass multi-jours + bracelet camping = entrées/sorties libres.
 
 ---
@@ -19,8 +19,8 @@
 
 ## 2. Papiers, billets & paiement (pour tous les deux)
 - [ ] **Pièce d'identité ou passeport** en cours de validité (pour chacun — contrôle strict 16+)
-- [ ] **Vos 2 Billets Festival** téléchargés hors ligne sur les 2 téléphones (+ captures d'écran)
-- [ ] **Billet Camping Indoor Duo** (partagé sur les 2 téléphones)
+- [ ] **Billet festival individuel** téléchargé hors ligne sur chaque téléphone (+ captures d'écran)
+- [ ] **Billet Camping Indoor Solo** (chacun le sien — vérifiez la même gamme Classic ou Premium)
 - [ ] **App officielle FCKNYE** installée (horaires des 5 scènes et plan)
 - [ ] **Carte bancaire sans contact** + un peu de liquide en secours
 - [ ] **Carte / QR Cashless** préchargé en ligne (ou CB directe aux bars/stands)
@@ -65,9 +65,9 @@
 - [ ] **2 batteries externes (powerbanks)** bien chargées + câbles USB-C / Lightning
 - [ ] **Écouteurs**
 
-## 7. Camping Indoor Duo (même tente)
+## 7. Camping Indoor (2× Solo, 1 tente partagée)
 > Sol dur en intérieur : pas de sardines, et pas besoin d'équipement grand froid. **Les valises rigides sont déconseillées** (ralentissent la fouille).
-- [ ] **1 Tente autoportante format 2 places** (*obligatoire* : il est interdit de dormir sans tente à même le sol, et l'emplacement Duo correspond à une tente 2 pers.)
+- [ ] **1 Tente autoportante format 2 places** (*obligatoire* : il est interdit de dormir sans tente à même le sol ; posez-la ensemble sur vos emplacements Solo)
 - [ ] **1 Matelas gonflable 2 places** (ou 2 matelas 1 place collés) + **drap-housse 2 places** (beaucoup plus agréable sur du plastique)
 - [ ] **1 Pompe manuelle ou à piles** (ne pas compter sur une prise secteur à côté de la tente)
 - [ ] **1 Couette / duvet 2 places** (ou 2 duvets zippables ensemble) + **2 oreillers** (gonflables ou petits coussins)
