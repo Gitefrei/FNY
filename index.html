@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,7 +43,9 @@
       --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -130,8 +133,13 @@
       color: #fff;
     }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
 
     .card {
       background: var(--surface);
@@ -250,7 +258,9 @@
       transition: opacity 0.15s;
     }
 
-    .check-item:last-child { border-bottom: 0; }
+    .check-item:last-child {
+      border-bottom: 0;
+    }
 
     .check-item input[type="checkbox"] {
       margin-top: 3px;
@@ -293,7 +303,10 @@
       border-radius: 6px;
     }
 
-    .del-btn:hover { color: var(--danger); background: var(--danger-soft); }
+    .del-btn:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
 
     .add-row {
       display: flex;
@@ -302,7 +315,8 @@
       flex-wrap: wrap;
     }
 
-    .add-row input, .add-row select {
+    .add-row input,
+    .add-row select {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
@@ -311,7 +325,10 @@
       font-size: 0.88rem;
     }
 
-    .add-row input { flex: 1; min-width: 180px; }
+    .add-row input {
+      flex: 1;
+      min-width: 180px;
+    }
 
     .btn-primary {
       border: 0;
@@ -324,7 +341,9 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
 
     .alert-danger {
       background: var(--danger-soft);
@@ -348,7 +367,9 @@
       font-size: 0.9rem;
     }
 
-    .alert-warn strong { color: var(--warn); }
+    .alert-warn strong {
+      color: var(--warn);
+    }
 
     .clean-list {
       margin: 0;
@@ -356,7 +377,9 @@
       font-size: 0.9rem;
     }
 
-    .clean-list li { margin-bottom: 6px; }
+    .clean-list li {
+      margin-bottom: 6px;
+    }
 
     .summary-cards {
       display: grid;
@@ -403,7 +426,8 @@
       font-size: 0.9rem;
     }
 
-    th, td {
+    th,
+    td {
       text-align: left;
       padding: 10px 8px;
       border-bottom: 1px solid var(--border);
@@ -417,8 +441,17 @@
       font-weight: 600;
     }
 
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.total-row td { font-weight: 700; border-bottom: 0; background: var(--surface-soft); }
+    td.num,
+    th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      border-bottom: 0;
+      background: var(--surface-soft);
+    }
 
     .budget-input {
       width: 92px;
@@ -448,22 +481,39 @@
       margin-top: 12px;
     }
 
-    .tip-box strong { color: var(--accent); }
+    .tip-box strong {
+      color: var(--accent);
+    }
 
     @media (max-width: 600px) {
-      .container { padding: 18px 12px 48px; }
-      .card { padding: 15px 14px; }
-      th, td { padding: 8px 4px; font-size: 0.84rem; }
-      .budget-input { width: 76px; }
+      .container {
+        padding: 18px 12px 48px;
+      }
+
+      .card {
+        padding: 15px 14px;
+      }
+
+      th,
+      td {
+        padding: 8px 4px;
+        font-size: 0.84rem;
+      }
+
+      .budget-input {
+        width: 76px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <header>
       <div class="title-block">
-        <h1>FCKNYE Festival — Préparation à deux</h1>
-        <p class="subtitle">Brussels Expo · 30 déc. 2026 – 2 jan. 2027 · Voiture &amp; Camping Indoor (2× Solo, 1 tente)</p>
+        <h1>FCKNYE Festival — Checklist Duo</h1>
+        <p class="subtitle">Brussels Expo · 30 déc. 2026 – 2 jan. 2027 · Voiture &amp; 2× Camping Pass Solo (1 tente
+          partagée)</p>
       </div>
       <div class="header-actions">
         <button class="btn-ghost" id="themeBtn" type="button">Mode sombre</button>
@@ -471,7 +521,7 @@
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="checklist" type="button">Checklist Duo</button>
+      <button class="tab-btn active" data-tab="checklist" type="button">Checklist à deux</button>
       <button class="tab-btn" data-tab="budget" type="button">Pronostic budget</button>
       <button class="tab-btn" data-tab="infos" type="button">Infos & Voiture</button>
     </nav>
@@ -479,7 +529,11 @@
     <!-- PANEL 1 : CHECKLIST -->
     <section id="tab-checklist" class="panel active">
       <div class="alert-warn">
-        <strong>Rappels importants :</strong> En voiture étrangère, l'enregistrement gratuit sur <strong>lez.brussels</strong> est obligatoire avant d'arriver à Brussels Expo (sinon 350 € d'amende). Côté camping, vous avez chacun un <strong>Camping Solo</strong> : vérifiez d'être tous les deux dans la même gamme (Classic ou Premium) et arrivez ensemble pour partager <strong>1 seule tente autoportante 2 places</strong> (non fournie).
+        <strong>Rappels importants :</strong> En voiture étrangère, l'enregistrement gratuit sur
+        <strong>lez.brussels</strong> est obligatoire avant d'arriver à Brussels Expo (sinon 350 € d'amende). Côté
+        camping, vous avez <strong>2 Camping Pass Solo</strong> (pas de Pack Duo) : vérifiez d'être tous les deux dans
+        la même gamme (Classic ou Premium) et arrivez ensemble pour partager <strong>1 seule tente autoportante 2
+          places</strong> (non fournie).
       </div>
 
       <div class="card">
@@ -517,13 +571,17 @@
         <h2>Strictement interdit (FAQ officielle FCKNYE)</h2>
         <ul class="clean-list">
           <li><strong>Tout objet en verre</strong> (bouteilles, flacons de parfum, pots).</li>
-          <li><strong>Alcool & boissons extérieures</strong> dans la zone festival (règles distinctes au camping : 0 verre, 0 alcool &gt; 15°).</li>
-          <li><strong>Camelbaks / poches à eau</strong> et <strong>parapluies</strong> (prends un K-Way, pas un parapluie).</li>
+          <li><strong>Alcool & boissons extérieures</strong> dans la zone festival (règles distinctes au camping : 0
+            verre, 0 alcool &gt; 15°).</li>
+          <li><strong>Camelbaks / poches à eau</strong> et <strong>parapluies</strong> (prends un K-Way, pas un
+            parapluie).</li>
           <li><strong>Caméras, appareils photo et enregistreurs</strong> (hors presse accréditée).</li>
           <li><strong>Pointeurs laser</strong>, objets tranchants, armes, feux d'artifice ou objets lançables.</li>
           <li><strong>Réchauds, bouteilles de gaz, barbecues, radiateurs, bouilloires, générateurs</strong>.</li>
-          <li><strong>Vélos, trottinettes</strong> et <strong>enceintes / sound systems</strong> (calme demandé 3h–11h en zone repos).</li>
-          <li><strong>Dormir sans tente</strong> à même le sol dans le camping indoor (tente autoportante obligatoire).</li>
+          <li><strong>Vélos, trottinettes</strong> et <strong>enceintes / sound systems</strong> (calme demandé 3h–11h
+            en zone repos).</li>
+          <li><strong>Dormir sans tente</strong> à même le sol dans le camping indoor (tente autoportante obligatoire).
+          </li>
         </ul>
       </div>
     </section>
@@ -542,7 +600,9 @@
         </div>
         <div class="summary-cards" id="scenarioSummary"></div>
         <div class="tip-box">
-          <strong>À deux en voiture :</strong> Les frais de route, le parking (~12 €/j à Parking C) et le casier (~25–30 € sur 3 jours) se divisent par deux. Vos billets festival individuels et vos 2 Camping Solo sont déjà cochés comme payés ci-dessous.
+          <strong>À deux en voiture :</strong> Les frais de route, le parking (~12 €/j à Parking C) et le casier (~25–30
+          € sur 3 jours) se divisent par deux. Vos billets festival individuels et vos <strong>2 Camping Pass
+            Solo</strong> sont déjà cochés comme payés ci-dessous.
         </div>
       </div>
 
@@ -574,7 +634,8 @@
             <tr>
               <td><strong>Reste à prévoir / pers.</strong></td>
               <td></td>
-              <td class="num" id="totalRemainingVal" style="color:var(--accent);font-weight:700;font-size:1.05rem;">0 €</td>
+              <td class="num" id="totalRemainingVal" style="color:var(--accent);font-weight:700;font-size:1.05rem;">0 €
+              </td>
             </tr>
             <tr>
               <td><strong>Reste à prévoir pour 2</strong></td>
@@ -596,17 +657,32 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Enregistrement LEZ (<code>lez.brussels</code>)</td><td class="num">0 € (obligatoire)</td></tr>
-              <tr><td>Parking Brussels Expo (~12 €/j × 3–4 j)</td><td class="num">~36 – 48 € (~18–24 €/p.)</td></tr>
-              <tr><td>Nord / Lille ↔ Bruxelles (~110 km A/R)</td><td class="num">~30 – 50 € (~15–25 €/p.)</td></tr>
-              <tr><td>Paris ↔ Bruxelles (~310 km A/R)</td><td class="num">~100 – 140 € (~50–70 €/p.)</td></tr>
-              <tr><td>Lyon ↔ Bruxelles (~700 km A/R)</td><td class="num">~220 – 280 € (~110–140 €/p.)</td></tr>
+              <tr>
+                <td>Enregistrement LEZ (<code>lez.brussels</code>)</td>
+                <td class="num">0 € (obligatoire)</td>
+              </tr>
+              <tr>
+                <td>Parking Brussels Expo (~12 €/j × 3–4 j)</td>
+                <td class="num">~36 – 48 € (~18–24 €/p.)</td>
+              </tr>
+              <tr>
+                <td>Nord / Lille ↔ Bruxelles (~110 km A/R)</td>
+                <td class="num">~30 – 50 € (~15–25 €/p.)</td>
+              </tr>
+              <tr>
+                <td>Paris ↔ Bruxelles (~310 km A/R)</td>
+                <td class="num">~100 – 140 € (~50–70 €/p.)</td>
+              </tr>
+              <tr>
+                <td>Lyon ↔ Bruxelles (~700 km A/R)</td>
+                <td class="num">~220 – 280 € (~110–140 €/p.)</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
         <div class="card">
-          <h2>Sur place &amp; Camping Solo (référence)</h2>
+          <h2>Sur place &amp; Camping Pass Solo (référence)</h2>
           <table>
             <thead>
               <tr>
@@ -615,12 +691,30 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Camping Solo Classic (par pers.)</td><td class="num">~56 €</td></tr>
-              <tr><td>Camping Solo Premium (par pers.)</td><td class="num">~84 €</td></tr>
-              <tr><td>Bière / Soft sur les scènes</td><td class="num">~3,50 – 4,50 €</td></tr>
-              <tr><td>Cocktails / alcool fort</td><td class="num">~7 – 12 €</td></tr>
-              <tr><td>Repas food-truck / snack (options végé/vegan)</td><td class="num">~10 – 15 €</td></tr>
-              <tr><td>Casier (Locker 3 jours, partageable à 2)</td><td class="num">~25 – 30 €</td></tr>
+              <tr>
+                <td>Camping Pass Solo Classic (par pers.)</td>
+                <td class="num">~56 €</td>
+              </tr>
+              <tr>
+                <td>Camping Pass Solo Premium (par pers.)</td>
+                <td class="num">~84 €</td>
+              </tr>
+              <tr>
+                <td>Bière / Soft sur les scènes</td>
+                <td class="num">~3,50 – 4,50 €</td>
+              </tr>
+              <tr>
+                <td>Cocktails / alcool fort</td>
+                <td class="num">~7 – 12 €</td>
+              </tr>
+              <tr>
+                <td>Repas food-truck / snack (options végé/vegan)</td>
+                <td class="num">~10 – 15 €</td>
+              </tr>
+              <tr>
+                <td>Casier (Locker 3 jours, partageable à 2)</td>
+                <td class="num">~25 – 30 €</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -634,45 +728,76 @@
           <h2>Horaires officiels 2026 – 2027</h2>
           <table>
             <tbody>
-              <tr><td><strong>Mercredi 30 déc. 2026</strong></td><td class="num">Portes 17h30 · Musique 18h00 – 06h00</td></tr>
-              <tr><td><strong>Jeudi 31 déc. 2026</strong></td><td class="num">Portes 17h00 · Musique 18h00 – 06h00</td></tr>
-              <tr><td><strong>Vendredi 1er janv. 2027</strong></td><td class="num">Portes 17h00 · Musique 18h00 – 05h00</td></tr>
-              <tr><td><strong>Dernière entrée</strong></td><td class="num">03h00 chaque nuit</td></tr>
-              <tr><td><strong>Camping Indoor</strong></td><td class="num">30 déc. 12h00 → 2 janv. 14h00</td></tr>
+              <tr>
+                <td><strong>Mercredi 30 déc. 2026</strong></td>
+                <td class="num">Portes 17h30 · Musique 18h00 – 06h00</td>
+              </tr>
+              <tr>
+                <td><strong>Jeudi 31 déc. 2026</strong></td>
+                <td class="num">Portes 17h00 · Musique 18h00 – 06h00</td>
+              </tr>
+              <tr>
+                <td><strong>Vendredi 1er janv. 2027</strong></td>
+                <td class="num">Portes 17h00 · Musique 18h00 – 05h00</td>
+              </tr>
+              <tr>
+                <td><strong>Dernière entrée</strong></td>
+                <td class="num">03h00 chaque nuit</td>
+              </tr>
+              <tr>
+                <td><strong>Camping Indoor</strong></td>
+                <td class="num">30 déc. 12h00 → 2 janv. 14h00</td>
+              </tr>
             </tbody>
           </table>
           <div class="tip-box">
-            <strong>Lieu :</strong> Brussels Expo (Place de Belgique 1, 1020 Bruxelles), 5 scènes indoor reliées au camping par un couloir intérieur chauffé.
+            <strong>Lieu :</strong> Brussels Expo (Place de Belgique 1, 1020 Bruxelles), 5 scènes indoor reliées au
+            camping par un couloir intérieur chauffé.
           </div>
         </div>
 
         <div class="card">
           <h2>Voiture : LEZ Bruxelles & Parking</h2>
           <ul class="clean-list">
-            <li><strong>Zone Basses Émissions (LEZ) :</strong> Brussels Expo est dans la LEZ (active 24h/24 avec caméras).</li>
-            <li><strong>Enregistrement obligatoire et 100% gratuit :</strong> toute plaque étrangère (hors Pays-Bas) doit être enregistrée sur <strong>lez.brussels</strong> avant d'entrer (sinon <strong>350 € d'amende</strong>).</li>
-            <li><strong>Vérifier la norme Euro :</strong> faites la simulation sur <code>lez.brussels</code> avec la carte grise (ex. anciens diesels Euro 5 interdits → sinon Park & Ride hors du Ring R0 + métro).</li>
-            <li><strong>Parking :</strong> Parking C et parkings officiels Brussels Expo (~12 €/événement/jour). Gardez le coffre vide en apparence (rien de visible).</li>
+            <li><strong>Zone Basses Émissions (LEZ) :</strong> Brussels Expo est dans la LEZ (active 24h/24 avec
+              caméras).</li>
+            <li><strong>Enregistrement obligatoire et 100% gratuit :</strong> toute plaque étrangère (hors Pays-Bas)
+              doit être enregistrée sur <strong>lez.brussels</strong> avant d'entrer (sinon <strong>350 €
+                d'amende</strong>).</li>
+            <li><strong>Vérifier la norme Euro :</strong> faites la simulation sur <code>lez.brussels</code> avec la
+              carte grise (ex. anciens diesels Euro 5 interdits → sinon Park & Ride hors du Ring R0 + métro).</li>
+            <li><strong>Parking :</strong> Parking C et parkings officiels Brussels Expo (~12 €/événement/jour). Gardez
+              le coffre vide en apparence (rien de visible).</li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>Camping Indoor : 2× Solo sous la même tente</h2>
+          <h2>Camping Indoor : 2× Camping Pass Solo (1 seule tente)</h2>
           <ul class="clean-list">
-            <li><strong>1 tente 2 places sur vos emplacements Solo :</strong> chacun a son bracelet Camping Solo (vérifiez d'avoir la même gamme Classic ou Premium pour accéder au même hall) et vous vous installez ensemble sous <strong>1 tente autoportante 2 places</strong> (sol dur, pas de sardines, tente non fournie).</li>
-            <li><strong>Inclus partout :</strong> halls chauffés, douches chaudes gratuites, eau potable, bornes de recharge téléphone, connexion directe aux scènes.</li>
+            <li><strong>1 tente 2 places sur vos 2 places Solo :</strong> pas de Camping Pass Duo — chacun a son
+              bracelet <strong>Camping Pass Solo</strong> (vérifiez d'avoir la même gamme Classic ou Premium pour
+              accéder au même hall) et vous vous installez ensemble sous <strong>1 tente autoportante 2 places</strong>
+              (sol dur, pas de sardines, tente non fournie).</li>
+            <li><strong>Inclus partout :</strong> halls chauffés, douches chaudes gratuites, eau potable, bornes de
+              recharge téléphone, connexion directe aux scènes.</li>
             <li><strong>Classic :</strong> accès standard aux halls du camping (~56 €/pers.).</li>
-            <li><strong>Premium :</strong> zone moins encombrée, sanitaires privés et accès rapide vers le festival (~84 €/pers.).</li>
+            <li><strong>Premium :</strong> zone moins encombrée, sanitaires privés et accès rapide vers le festival (~84
+              €/pers.).</li>
           </ul>
         </div>
 
         <div class="card">
           <h2>Eau, Food, Casiers & Entrées</h2>
           <ul class="clean-list">
-            <li><strong>Âge & entrées :</strong> 16+ strict (contrôle ID). Pass multi-jours + bracelet camping = entrées/sorties libres (pratique pour aller à la voiture).</li>
-            <li><strong>Eau gratuite :</strong> apportez une <strong>bouteille plastique vide</strong> et remplissez-la aux fontaines d'eau potable (l'eau des lavabos WC n'est <em>pas</em> potable). <strong>Camelbaks interdits.</strong></li>
-            <li><strong>Paiement :</strong> carte bancaire sans contact acceptée partout + carte Cashless préchargeable en ligne.</li>
-            <li><strong>Casiers & Bagages :</strong> lockers payants sur place (gratuits en VIP) ; sacs souples conseillés (valises rigides ralentissent la fouille).</li>
+            <li><strong>Âge & entrées :</strong> 16+ strict (contrôle ID). Pass multi-jours + bracelet camping =
+              entrées/sorties libres (pratique pour aller à la voiture).</li>
+            <li><strong>Eau gratuite :</strong> apportez une <strong>bouteille plastique vide</strong> et remplissez-la
+              aux fontaines d'eau potable (l'eau des lavabos WC n'est <em>pas</em> potable). <strong>Camelbaks
+                interdits.</strong></li>
+            <li><strong>Paiement :</strong> carte bancaire sans contact acceptée partout + carte Cashless préchargeable
+              en ligne.</li>
+            <li><strong>Casiers & Bagages :</strong> lockers payants sur place (gratuits en VIP) ; sacs souples
+              conseillés (valises rigides ralentissent la fouille).</li>
           </ul>
         </div>
       </div>
@@ -702,7 +827,7 @@
         items: [
           { id: "p1", text: "Pièce d'identité ou passeport (chacun)", note: "Contrôle strict à l'entrée (16+)" },
           { id: "p2", text: "Billet festival individuel hors ligne (chacun le sien)", note: "Sur chaque téléphone + captures d'écran" },
-          { id: "p3", text: "Billet Camping Indoor Solo (chacun le sien)", note: "Vérifiez la même gamme (Classic/Premium) pour accéder au même hall" },
+          { id: "p3", text: "Billet Camping Pass Solo (chacun le sien)", note: "2 places Solo — vérifiez la même gamme (Classic/Premium) pour accéder au même hall" },
           { id: "p4", text: "App officielle FCKNYE installée", note: "Horaires des 5 scènes et plan" },
           { id: "p5", text: "Carte bancaire sans contact + un peu de liquide", note: "CB acceptée partout aux bars/food" },
           { id: "p6", text: "Carte / QR Cashless préchargé", note: "Évite la file sur place" },
@@ -765,7 +890,7 @@
       },
       {
         id: "camping",
-        title: "7. Camping Indoor (2× Solo, 1 tente partagée)",
+        title: "7. Camping Indoor (2× Pass Solo, 1 tente partagée)",
         campingOnly: true,
         items: [
           { id: "c1", text: "1 Tente autoportante format 2 places", note: "Obligatoire (sol dur, pas de sardines) — posée ensemble sur vos emplacements Solo" },
@@ -814,7 +939,7 @@
 
     const BUDGET_ROWS = [
       { key: "billet", label: "Billet festival individuel (Pass 3 jours — par pers.)" },
-      { key: "hebergement", label: "Camping Indoor Solo (par pers.)" },
+      { key: "hebergement", label: "Camping Pass Solo (1 place par pers.)" },
       { key: "trajet", label: "Carburant + péages A/R (÷ 2 pers.)" },
       { key: "parking", label: "Parking Brussels Expo ~12 €/j (÷ 2 pers.)" },
       { key: "materiel", label: "Matériel manquant (tente, matelas 2p, powerbank…)" },
@@ -844,7 +969,7 @@
             }
           };
         }
-      } catch (e) {}
+      } catch (e) { }
       return {
         theme: "light",
         checked: {},
@@ -860,7 +985,7 @@
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
     }
 
     function applyTheme() {
@@ -1153,4 +1278,5 @@
     renderPersonalBudget();
   </script>
 </body>
+
 </html>

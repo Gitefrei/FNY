@@ -1,4 +1,4 @@
-# Pronostic des dépenses — FCKNYE Festival en Duo & Voiture
+# Pronostic des dépenses — FCKNYE Festival à deux en Voiture
 
 > Estimation pour **2 personnes** (3 jours / 3 nuits à **Brussels Expo**, du 30 décembre au 2 janvier), avec **billets festival + Camping Solo déjà achetés chacun de votre côté** et **trajet en voiture**.
 
