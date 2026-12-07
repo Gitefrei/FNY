@@ -615,12 +615,18 @@
             return migrated;
           }
         }
-      } catch (e) { }
+      } catch (e) {
+        console.error("Impossible de charger l'état sauvegardé du planificateur.", e);
+      }
       return createDefaultState();
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Impossible de sauvegarder l'état du planificateur.", e);
+      }
     }
 
     function applyTheme() {
