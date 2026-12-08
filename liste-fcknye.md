@@ -34,12 +34,15 @@
 - [ ] **Batterie externe compacte** + câble court
 - [ ] **Mouchoirs + mini gel hydroalcoolique + lingettes**
 - [ ] **Chewing-gums / pastilles** + stick à lèvres
+- [ ] **Éventail** (pratique quand il fait chaud dans les halls)
+- [ ] **Lunettes teintées** (pour les jeux de lumière)
 - [ ] **Petit cadenas / mousqueton** (pour sécuriser une fermeture éclair)
 
 ## 4. Vêtements (chaud dedans / froid & pluie dehors)
 > Les halls et le camping sont **chauffés**, mais l'extérieur à Bruxelles fin décembre peut être froid et pluvieux (**parapluies interdits**). Avec la voiture garée à côté, vous pouvez laisser des affaires de secours dans le coffre (hors de vue).
 - [ ] **3 à 4 tenues légères pour danser** (t-shirts, débardeurs, shorts/pantalons confortables)
-- [ ] **Tenue spéciale Réveillon (31 déc.)** + accessoires festifs
+- [ ] **Tenue spéciale Réveillon (31 déc.)**
+- [ ] **Accessoires et bijoux**
 - [ ] **Tenue confortable pour dormir / se poser** dans la tente (jogging léger / t-shirt / short)
 - [ ] **1 pull / sweat confortable** (pour la zone repos / le matin)
 - [ ] **Sous-vêtements et chaussettes** pour 4 jours (+ 2 paires de rechange)
@@ -69,7 +72,7 @@
 
 ## 7. Camping Indoor (2× Pass Solo — partage de tente à confirmer)
 > Sol dur en intérieur : pas de sardines, et pas besoin d'équipement grand froid. **Les valises rigides sont déconseillées** (ralentissent la fouille).
-- [ ] **Tente autoportante conforme au règlement** (*obligatoire* : interdit de dormir sans tente à même le sol ; officiellement 1 Pass Solo = 1 tente 1p — **confirmez avec le support FCKNYE** si vous posez 1 tente 2 places ensemble, sinon 2 tentes 1 place)
+- [ ] **Tente Quechua MH100 — 2 personnes (Decathlon)** (*autoportante, conforme sans sardines* : officiellement 1 Pass Solo = 1 tente 1p — **confirmez avec le support FCKNYE** le partage de cette tente 2 places sur vos deux places Solo, sinon 2 tentes 1 place)
 - [ ] **Matelas gonflable + drap-housse** (adapté à la tente choisie : 1× 2p ou 2× 1p)
 - [ ] **1 Pompe manuelle ou à piles** (ne pas compter sur une prise secteur à côté des tentes)
 - [ ] **Sac(s) de couchage / couette + 2 oreillers** (hall chauffé : duvet léger/moyen suffisant)
@@ -77,7 +80,8 @@
 - [ ] **1 Petite lampe de tente ou guirlande LED à piles** (plus pratique que le flash du téléphone)
 - [ ] **Sacs de voyage souples / gros sacs à dos** (éviter les valises rigides à roulettes)
 - [ ] **1 Petit cadenas** pour fermer la tente (laisser les objets de valeur dans un **casier/locker** sur place)
-- [ ] **2 grands sacs plastique / tote bags** (1 pour le linge sale, 1 pour garder vos affaires rangées dans la tente)
+- [ ] **2 tote bags** (1 pour le linge sale, 1 pour garder vos affaires rangées dans la tente)
+- [ ] **Sacs poubelles** (pour garder l'emplacement propre)
 - [ ] **Snacks secs pour 2** (barres céréales, fruits secs, biscuits, compotes en gourde)
 - [ ] **Boissons pour la zone camping** (officiel : max **6 canettes de bière 33 cl** + **6 canettes/bouteilles plastique soft ou energy 33 cl** par pers. ; **0 verre**, **0 alcool > 15°**, pas de fûts)
 

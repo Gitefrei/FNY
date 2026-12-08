@@ -17,9 +17,70 @@
           d'une tente à confirmer)</p>
       </div>
       <div class="header-actions">
+        <button class="btn-ghost sync-btn" id="syncToggleBtn" type="button">
+          Partager / Synchro
+          <span class="pill" id="syncStatusPill">Local</span>
+        </button>
         <button class="btn-ghost" id="themeBtn" type="button">Mode sombre</button>
       </div>
     </header>
+
+    <section class="card sync-panel" id="syncPanel" hidden>
+      <h2>
+        <span>Partage &amp; Synchronisation à deux</span>
+        <button class="btn-ghost" id="closeSyncPanelBtn" type="button">Fermer</button>
+      </h2>
+      <p class="subtitle" id="syncStatusDetail" style="margin-bottom:12px;">
+        Vos données sont actuellement enregistrées uniquement sur cet appareil.
+      </p>
+
+      <div class="sync-grid">
+        <div class="sync-box">
+          <h3>Option 1 · Synchro auto en direct (GitHub Gist)</h3>
+          <div id="syncSetupView">
+            <p class="subtitle" style="margin-bottom:10px;">
+              Idéal pour voir vos modifications en direct chacun sur votre téléphone :
+              1) Créez un <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=FCKNYE%20Checklist"
+                target="_blank" rel="noopener noreferrer">token GitHub (scope <code>gist</code> uniquement)</a>,
+              2) Collez-le ci-dessous puis envoyez le lien d'invitation à votre date (aucun compte requis de son côté).
+            </p>
+            <input class="sync-field" type="password" id="gistTokenInput"
+              placeholder="Token GitHub (ghp_... ou github_pat_...)" autocomplete="off" />
+            <input class="sync-field" type="text" id="gistIdInput"
+              placeholder="ID du Gist existant (laisser vide pour en créer un)" autocomplete="off" />
+            <div class="sync-actions">
+              <button class="btn-primary" id="connectGistBtn" type="button">Créer / Connecter l'espace partagé</button>
+            </div>
+          </div>
+
+          <div id="syncConnectedView" hidden>
+            <p class="subtitle" style="margin-bottom:8px;">
+              Espace partagé actif (<code id="connectedGistId"></code>) · <span id="lastSyncText">En attente…</span>
+            </p>
+            <p class="subtitle" style="margin-bottom:10px;">
+              Toute case cochée, ajout ou modif de budget est fusionnée et envoyée automatiquement (rafraîchissement toutes les 12 s). Ne publiez pas le lien d'invitation publiquement.
+            </p>
+            <div class="sync-actions">
+              <button class="btn-primary" id="copyInviteLinkBtn" type="button">Copier le lien d'invitation pour mon date</button>
+              <button class="btn-ghost" id="syncNowBtn" type="button">Synchroniser maintenant</button>
+              <button class="btn-ghost" id="disconnectGistBtn" type="button">Déconnecter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-box">
+          <h3>Option 2 · Lien instantané (sans compte / sans token)</h3>
+          <p class="subtitle" style="margin-bottom:10px;">
+            Génère un lien contenant votre liste et votre budget actuels. Quand votre date l'ouvre, vos modifications fusionnent avec les siennes (il/elle peut ensuite vous renvoyer son lien après ses modifs).
+          </p>
+          <div class="sync-actions">
+            <button class="btn-ghost" id="copyShareLinkBtn" type="button">Copier un lien avec mes modifs actuelles</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sync-msg" id="syncFeedback" role="status" aria-live="polite"></div>
+    </section>
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="checklist" type="button">Checklist à deux</button>
@@ -437,7 +498,9 @@
           { id: "s3", text: "Bouteille plastique VIDE (chacun)", note: "Fontaines d'eau gratuites — Camelbaks interdits !" },
           { id: "s4", text: "Batterie externe compacte + câble court", note: "" },
           { id: "s5", text: "Mouchoirs + mini gel hydro + lingettes", note: "" },
-          { id: "s6", text: "Chewing-gums / pastilles + stick lèvres", note: "" }
+          { id: "s6", text: "Chewing-gums / pastilles + stick lèvres", note: "" },
+          { id: "s7", text: "Éventail", note: "Pratique quand il fait chaud dans les halls" },
+          { id: "s8", text: "Lunettes teintées", note: "Pour les jeux de lumière" }
         ]
       },
       {
@@ -446,14 +509,15 @@
         campingOnly: false,
         items: [
           { id: "v1", text: "3 à 4 tenues légères pour danser", note: "Halls chauffés" },
-          { id: "v2", text: "Tenue spéciale Réveillon (31 déc.)", note: "Accessoires festifs" },
+          { id: "v2", text: "Tenue spéciale Réveillon (31 déc.)", note: "Tenue festive du 31" },
           { id: "v3", text: "Tenue confortable pour dormir / se poser", note: "Jogging léger / t-shirt / short" },
           { id: "v4", text: "1 pull / sweat confortable", note: "Pour le matin et la zone repos" },
           { id: "v5", text: "Sous-vêtements & chaussettes (4 jours + rechange)", note: "" },
           { id: "v6", text: "Baskets déjà portées et confortables", note: "3 nuits debout à marcher/danser" },
           { id: "v7", text: "Claquettes / tongs (1 paire chacun)", note: "Pour les douches chaudes et la tente" },
           { id: "v8", text: "Manteau chaud + bonnet + gants", note: "Trajets extérieurs fin décembre" },
-          { id: "v9", text: "Veste imperméable / K-Way léger", note: "Parapluies interdits sur le site !" }
+          { id: "v9", text: "Veste imperméable / K-Way léger", note: "Parapluies interdits sur le site !" },
+          { id: "v10", text: "Accessoires et bijoux", note: "" }
         ]
       },
       {
@@ -487,7 +551,7 @@
         title: "7. Camping Indoor (2× Pass Solo, partage de tente à confirmer)",
         campingOnly: true,
         items: [
-          { id: "c1", text: "Tente autoportante conforme au règlement", note: "Obligatoire (sol dur, pas de sardines) — 1 tente 1p/Solo officiellement ; partage 1 tente 2p à confirmer avec FCKNYE" },
+          { id: "c1", text: "Tente Quechua MH100 — 2 personnes (Decathlon)", note: "Autoportante (sol dur, pas de sardines) — partage 1 tente 2p avec 2 Pass Solo à confirmer auprès de FCKNYE" },
           { id: "c2", text: "Matelas gonflable + drap-housse", note: "Adapté à la tente choisie (1× 2p ou 2× 1p)" },
           { id: "c3", text: "1 Pompe manuelle ou à piles", note: "Pas de prise secteur à côté des tentes" },
           { id: "c4", text: "Sac(s) de couchage / couette + 2 oreillers", note: "Hall chauffé (duvet léger/moyen suffisant)" },
@@ -495,8 +559,9 @@
           { id: "c6", text: "1 Petite lampe de tente ou guirlande LED à piles", note: "Plus pratique que le flash du téléphone" },
           { id: "c7", text: "Sacs de voyage souples (pas de valise rigide)", note: "Ralentit la fouille à l'entrée" },
           { id: "c8", text: "1 Petit cadenas pour fermer la tente", note: "Objets de valeur dans un locker sur place" },
-          { id: "c9", text: "2 sacs plastique / tote bags (linge sale + rangement)", note: "Garde la tente organisée à deux" },
-          { id: "c10", text: "Snacks secs + boissons autorisées au camping", note: "Max 6 bières (33 cl) + 6 softs/energy (33 cl) par pers. · 0 verre · 0 alcool > 15°" }
+          { id: "c9", text: "2 tote bags (linge sale + rangement)", note: "Garde la tente organisée à deux" },
+          { id: "c10", text: "Snacks secs + boissons autorisées au camping", note: "Max 6 bières (33 cl) + 6 softs/energy (33 cl) par pers. · 0 verre · 0 alcool > 15°" },
+          { id: "c11", text: "Sacs poubelles", note: "Pour garder l'emplacement propre" }
         ]
       }
     ];
@@ -531,9 +596,26 @@
     ];
 
     const STORAGE_KEY = "fcknye_planner_v5";
+    const SYNC_CONFIG_KEY = "fcknye_sync_v1";
+    const GIST_FILENAME = "fcknye-state.json";
+
+    function createEmptyMeta() {
+      return {
+        checkedTs: {},
+        hiddenTs: {},
+        restoredTs: {},
+        restoreAllTs: 0,
+        customDeleted: {},
+        includeCampingTs: 0,
+        scenarioTs: 0,
+        budgetValuesTs: {},
+        budgetPaidTs: {}
+      };
+    }
 
     function createDefaultState() {
       return {
+        version: 2,
         theme: "light",
         checked: {},
         hiddenItems: [],
@@ -544,8 +626,37 @@
         budget: {
           values: { ...SCENARIOS.confort.breakdown },
           paid: { billets: true, camping: true }
-        }
+        },
+        meta: createEmptyMeta()
       };
+    }
+
+    function normalizeMeta(rawMeta) {
+      const m = createEmptyMeta();
+      if (!rawMeta || typeof rawMeta !== "object") return m;
+      const copyNumMap = (src, dest) => {
+        if (!src || typeof src !== "object" || Array.isArray(src)) return;
+        Object.keys(src).forEach(k => {
+          const v = Number(src[k]);
+          if (Number.isFinite(v) && v >= 0) dest[k] = v;
+        });
+      };
+      copyNumMap(rawMeta.checkedTs, m.checkedTs);
+      copyNumMap(rawMeta.hiddenTs, m.hiddenTs);
+      copyNumMap(rawMeta.restoredTs, m.restoredTs);
+      copyNumMap(rawMeta.customDeleted, m.customDeleted);
+      copyNumMap(rawMeta.budgetValuesTs, m.budgetValuesTs);
+      copyNumMap(rawMeta.budgetPaidTs, m.budgetPaidTs);
+      if (Number.isFinite(Number(rawMeta.restoreAllTs)) && Number(rawMeta.restoreAllTs) >= 0) {
+        m.restoreAllTs = Number(rawMeta.restoreAllTs);
+      }
+      if (Number.isFinite(Number(rawMeta.includeCampingTs)) && Number(rawMeta.includeCampingTs) >= 0) {
+        m.includeCampingTs = Number(rawMeta.includeCampingTs);
+      }
+      if (Number.isFinite(Number(rawMeta.scenarioTs)) && Number(rawMeta.scenarioTs) >= 0) {
+        m.scenarioTs = Number(rawMeta.scenarioTs);
+      }
+      return m;
     }
 
     function normalizeState(rawState) {
@@ -593,15 +704,163 @@
         }
       });
 
+      const meta = normalizeMeta(rawState.meta);
+      const checked = {};
+      if (rawState.checked && typeof rawState.checked === "object" && !Array.isArray(rawState.checked)) {
+        Object.keys(rawState.checked).forEach(k => {
+          checked[k] = !!rawState.checked[k];
+          if (checked[k] && meta.checkedTs[k] === undefined) meta.checkedTs[k] = 1;
+        });
+      }
+
+      const hiddenItems = Array.isArray(rawState.hiddenItems) ? [...new Set(rawState.hiddenItems.filter(id => typeof id === "string"))] : [];
+      hiddenItems.forEach(id => {
+        if (meta.hiddenTs[id] === undefined) meta.hiddenTs[id] = 1;
+      });
+
+      const customItems = Array.isArray(rawState.customItems)
+        ? rawState.customItems
+          .filter(it => it && typeof it.id === "string" && typeof it.text === "string" && typeof it.cat === "string")
+          .map(it => ({
+            id: it.id,
+            cat: it.cat,
+            text: it.text,
+            note: typeof it.note === "string" ? it.note : "Ajout perso",
+            custom: true,
+            ts: Number.isFinite(Number(it.ts)) ? Number(it.ts) : 1
+          }))
+          .filter(it => (meta.customDeleted[it.id] || 0) < it.ts)
+        : [];
+
       return {
+        version: 2,
         theme: rawState.theme === "dark" ? "dark" : "light",
-        checked: (rawState.checked && typeof rawState.checked === "object" && !Array.isArray(rawState.checked)) ? { ...rawState.checked } : {},
-        hiddenItems: Array.isArray(rawState.hiddenItems) ? rawState.hiddenItems.filter(id => typeof id === "string") : [],
-        customItems: Array.isArray(rawState.customItems) ? rawState.customItems.filter(it => it && typeof it.id === "string" && typeof it.text === "string" && typeof it.cat === "string") : [],
+        checked,
+        hiddenItems,
+        customItems,
         filter: ["all", "todo", "done"].includes(rawState.filter) ? rawState.filter : "all",
         includeCamping: typeof rawState.includeCamping === "boolean" ? rawState.includeCamping : true,
         scenario,
-        budget: { values, paid }
+        budget: { values, paid },
+        meta
+      };
+    }
+
+    function mergeStates(localRaw, remoteRaw) {
+      const local = normalizeState(localRaw);
+      const remote = normalizeState(remoteRaw);
+      const lm = local.meta;
+      const rm = remote.meta;
+      const outMeta = createEmptyMeta();
+
+      const checked = {};
+      const allCheckIds = new Set([
+        ...Object.keys(local.checked),
+        ...Object.keys(remote.checked),
+        ...Object.keys(lm.checkedTs),
+        ...Object.keys(rm.checkedTs)
+      ]);
+      allCheckIds.forEach(id => {
+        const lts = lm.checkedTs[id] || (local.checked[id] ? 1 : 0);
+        const rts = rm.checkedTs[id] || (remote.checked[id] ? 1 : 0);
+        if (rts > lts) {
+          if (remote.checked[id]) checked[id] = true;
+          outMeta.checkedTs[id] = rts;
+        } else {
+          if (local.checked[id]) checked[id] = true;
+          if (lts > 0) outMeta.checkedTs[id] = lts;
+        }
+      });
+
+      const allDeletedIds = new Set([...Object.keys(lm.customDeleted), ...Object.keys(rm.customDeleted)]);
+      allDeletedIds.forEach(id => {
+        outMeta.customDeleted[id] = Math.max(lm.customDeleted[id] || 0, rm.customDeleted[id] || 0);
+      });
+
+      const customMap = new Map();
+      [...local.customItems, ...remote.customItems].forEach(it => {
+        const ts = it.ts || 1;
+        if ((outMeta.customDeleted[it.id] || 0) >= ts) return;
+        const existing = customMap.get(it.id);
+        if (!existing || ts >= (existing.ts || 0)) {
+          customMap.set(it.id, { ...it, ts });
+        }
+      });
+
+      outMeta.restoreAllTs = Math.max(lm.restoreAllTs || 0, rm.restoreAllTs || 0);
+      const allStandardIds = new Set([
+        ...local.hiddenItems,
+        ...remote.hiddenItems,
+        ...Object.keys(lm.hiddenTs),
+        ...Object.keys(rm.hiddenTs),
+        ...Object.keys(lm.restoredTs),
+        ...Object.keys(rm.restoredTs)
+      ]);
+      const hiddenItems = [];
+      allStandardIds.forEach(id => {
+        const hTs = Math.max(lm.hiddenTs[id] || 0, rm.hiddenTs[id] || 0);
+        const rTs = Math.max(lm.restoredTs[id] || 0, rm.restoredTs[id] || 0, outMeta.restoreAllTs);
+        if (hTs > 0) outMeta.hiddenTs[id] = hTs;
+        if (Math.max(lm.restoredTs[id] || 0, rm.restoredTs[id] || 0) > 0) {
+          outMeta.restoredTs[id] = Math.max(lm.restoredTs[id] || 0, rm.restoredTs[id] || 0);
+        }
+        if (hTs > rTs) hiddenItems.push(id);
+      });
+
+      const includeCamping = (rm.includeCampingTs || 0) > (lm.includeCampingTs || 0) ? remote.includeCamping : local.includeCamping;
+      outMeta.includeCampingTs = Math.max(lm.includeCampingTs || 0, rm.includeCampingTs || 0);
+
+      const scenario = (rm.scenarioTs || 0) > (lm.scenarioTs || 0) ? remote.scenario : local.scenario;
+      outMeta.scenarioTs = Math.max(lm.scenarioTs || 0, rm.scenarioTs || 0);
+
+      const values = {};
+      const paid = {};
+      BUDGET_ROWS.forEach(r => {
+        const lValTs = lm.budgetValuesTs[r.key] || 0;
+        const rValTs = rm.budgetValuesTs[r.key] || 0;
+        if (rValTs > lValTs) {
+          values[r.key] = remote.budget.values[r.key];
+          outMeta.budgetValuesTs[r.key] = rValTs;
+        } else {
+          values[r.key] = local.budget.values[r.key];
+          if (lValTs > 0) outMeta.budgetValuesTs[r.key] = lValTs;
+        }
+
+        const lPaidTs = lm.budgetPaidTs[r.key] || 0;
+        const rPaidTs = rm.budgetPaidTs[r.key] || 0;
+        if (rPaidTs > lPaidTs) {
+          paid[r.key] = !!remote.budget.paid[r.key];
+          outMeta.budgetPaidTs[r.key] = rPaidTs;
+        } else {
+          paid[r.key] = !!local.budget.paid[r.key];
+          if (lPaidTs > 0) outMeta.budgetPaidTs[r.key] = lPaidTs;
+        }
+      });
+
+      return {
+        version: 2,
+        theme: local.theme,
+        filter: local.filter,
+        checked,
+        hiddenItems,
+        customItems: Array.from(customMap.values()),
+        includeCamping,
+        scenario,
+        budget: { values, paid },
+        meta: outMeta
+      };
+    }
+
+    function buildSyncPayload(s) {
+      return {
+        version: 2,
+        checked: s.checked,
+        hiddenItems: s.hiddenItems,
+        customItems: s.customItems,
+        includeCamping: s.includeCamping,
+        scenario: s.scenario,
+        budget: s.budget,
+        meta: s.meta
       };
     }
 
@@ -626,11 +885,14 @@
       return createDefaultState();
     }
 
-    function saveState() {
+    function saveState(syncRemote = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         console.error("Impossible de sauvegarder l'état du planificateur.", e);
+      }
+      if (syncRemote && typeof scheduleSyncPush === "function") {
+        scheduleSyncPush();
       }
     }
 
@@ -641,7 +903,7 @@
     document.getElementById("themeBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
-      saveState();
+      saveState(false);
     });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -670,6 +932,11 @@
       restoreItemsBtn.hidden = state.hiddenItems.length === 0;
     }
     restoreItemsBtn.addEventListener("click", () => {
+      const now = Date.now();
+      state.hiddenItems.forEach(id => {
+        state.meta.restoredTs[id] = now;
+      });
+      state.meta.restoreAllTs = now;
       state.hiddenItems = [];
       saveState();
       updateRestoreItemsBtn();
@@ -737,6 +1004,7 @@
             cb.checked = isDone;
             cb.addEventListener("change", () => {
               state.checked[it.id] = cb.checked;
+              state.meta.checkedTs[it.id] = Date.now();
               saveState();
               renderChecklist();
             });
@@ -755,12 +1023,16 @@
             del.setAttribute("aria-label", `Supprimer ${it.text}`);
             del.textContent = "✕";
             del.addEventListener("click", () => {
+              const now = Date.now();
               if (it.custom) {
                 state.customItems = state.customItems.filter(x => x.id !== it.id);
+                state.meta.customDeleted[it.id] = now;
               } else {
-                state.hiddenItems.push(it.id);
+                if (!state.hiddenItems.includes(it.id)) state.hiddenItems.push(it.id);
+                state.meta.hiddenTs[it.id] = now;
               }
               delete state.checked[it.id];
+              state.meta.checkedTs[it.id] = now;
               saveState();
               updateRestoreItemsBtn();
               renderChecklist();
@@ -785,7 +1057,7 @@
         document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.filter = btn.dataset.filter;
-        saveState();
+        saveState(false);
         renderChecklist();
       });
     });
@@ -797,12 +1069,22 @@
     }
     toggleCampingBtn.addEventListener("click", () => {
       state.includeCamping = !state.includeCamping;
+      state.meta.includeCampingTs = Date.now();
       updateCampingBtn();
       saveState();
       renderChecklist();
     });
 
     document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+      const now = Date.now();
+      getMergedCategories().forEach(cat => {
+        cat.items.forEach(it => {
+          state.meta.checkedTs[it.id] = now;
+        });
+      });
+      Object.keys(state.checked).forEach(id => {
+        state.meta.checkedTs[id] = now;
+      });
       state.checked = {};
       saveState();
       renderChecklist();
@@ -814,7 +1096,9 @@
       const text = input.value.trim();
       if (!text) return;
       const cat = document.getElementById("newItemCat").value;
-      state.customItems.push({ id: "u_" + Date.now(), cat, text, note: "Ajout perso", custom: true });
+      const now = Date.now();
+      const uid = "u_" + now + "_" + Math.random().toString(36).slice(2, 6);
+      state.customItems.push({ id: uid, cat, text, note: "Ajout perso", custom: true, ts: now });
       input.value = "";
       saveState();
       renderChecklist();
@@ -856,8 +1140,13 @@
 
     document.querySelectorAll("[data-scenario]").forEach(btn => {
       btn.addEventListener("click", () => {
+        const now = Date.now();
         state.scenario = btn.dataset.scenario;
+        state.meta.scenarioTs = now;
         state.budget.values = { ...SCENARIOS[state.scenario].breakdown };
+        BUDGET_ROWS.forEach(r => {
+          state.meta.budgetValuesTs[r.key] = now;
+        });
         saveState();
         renderScenario();
         renderPersonalBudget();
@@ -866,7 +1155,11 @@
 
     document.getElementById("applyScenarioBtn").addEventListener("click", () => {
       const sc = SCENARIOS[state.scenario] || SCENARIOS.confort;
+      const now = Date.now();
       state.budget.values = { ...sc.breakdown };
+      BUDGET_ROWS.forEach(r => {
+        state.meta.budgetValuesTs[r.key] = now;
+      });
       saveState();
       renderPersonalBudget();
     });
@@ -891,6 +1184,7 @@
         cb.checked = isPaid;
         cb.addEventListener("change", () => {
           state.budget.paid[row.key] = cb.checked;
+          state.meta.budgetPaidTs[row.key] = Date.now();
           saveState();
           updateBudgetTotals();
         });
@@ -906,6 +1200,7 @@
         inp.value = val;
         inp.addEventListener("input", () => {
           state.budget.values[row.key] = Math.max(0, Number(inp.value) || 0);
+          state.meta.budgetValuesTs[row.key] = Date.now();
           saveState();
           updateBudgetTotals();
         });
@@ -939,16 +1234,302 @@
       return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    applyTheme();
-    populateCatSelect();
-    document.querySelectorAll("[data-filter]").forEach(b => {
-      b.classList.toggle("active", b.dataset.filter === state.filter);
+    // --- SYNCHRONISATION A DEUX (GIST + LIEN INSTANTANE) ---
+    function encodeB64Url(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeB64Url(str) {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    let syncConfig = loadSyncConfig();
+    let syncTimer = null;
+    let pollTimer = null;
+    let isSyncing = false;
+    let lastSyncedPayload = "";
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.gistId === "string" && parsed.gistId.trim() && typeof parsed.token === "string" && parsed.token.trim()) {
+          return { gistId: parsed.gistId.trim(), token: parsed.token.trim() };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveSyncConfig(cfg) {
+      syncConfig = cfg;
+      try {
+        if (cfg) localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+        else localStorage.removeItem(SYNC_CONFIG_KEY);
+      } catch (e) {}
+      updateSyncUI();
+    }
+
+    function setSyncFeedback(msg, type = "") {
+      const el = document.getElementById("syncFeedback");
+      el.textContent = msg;
+      el.className = "sync-msg" + (type ? " " + type : "");
+    }
+
+    function updateSyncUI(statusText = null, pillText = null, pillClass = "") {
+      const pill = document.getElementById("syncStatusPill");
+      const detail = document.getElementById("syncStatusDetail");
+      const setupView = document.getElementById("syncSetupView");
+      const connectedView = document.getElementById("syncConnectedView");
+      const gistIdEl = document.getElementById("connectedGistId");
+
+      if (syncConfig) {
+        setupView.hidden = true;
+        connectedView.hidden = false;
+        gistIdEl.textContent = syncConfig.gistId.slice(0, 10) + "…";
+        pill.textContent = pillText || "Connecté";
+        pill.className = "pill " + (pillClass || "ok");
+        detail.textContent = statusText || "Synchro automatique activée entre vos deux appareils.";
+      } else {
+        setupView.hidden = false;
+        connectedView.hidden = true;
+        pill.textContent = pillText || "Local";
+        pill.className = "pill " + (pillClass || "");
+        detail.textContent = statusText || "Vos données sont actuellement enregistrées uniquement sur cet appareil.";
+      }
+    }
+
+    function refreshAllUI() {
+      applyTheme();
+      document.querySelectorAll("[data-filter]").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === state.filter);
+      });
+      updateCampingBtn();
+      updateRestoreItemsBtn();
+      renderChecklist();
+      renderScenario();
+      renderPersonalBudget();
+    }
+
+    function gistHeaders(token) {
+      return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      };
+    }
+
+    async function fetchRemoteGist(cfg) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+        method: "GET",
+        headers: gistHeaders(cfg.token),
+        cache: "no-store"
+      });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const data = await res.json();
+      const file = data.files && data.files[GIST_FILENAME];
+      if (!file || !file.content) return null;
+      return JSON.parse(file.content);
+    }
+
+    async function pushRemoteGist(cfg, payload) {
+      const content = JSON.stringify(payload);
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+        method: "PATCH",
+        headers: gistHeaders(cfg.token),
+        body: JSON.stringify({
+          files: { [GIST_FILENAME]: { content } }
+        })
+      });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      lastSyncedPayload = content;
+    }
+
+    async function createRemoteGist(token, payload) {
+      const content = JSON.stringify(payload);
+      const res = await fetch("https://api.github.com/gists", {
+        method: "POST",
+        headers: gistHeaders(token),
+        body: JSON.stringify({
+          description: "FCKNYE Festival — Liste & Budget partagés à deux",
+          public: false,
+          files: { [GIST_FILENAME]: { content } }
+        })
+      });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const data = await res.json();
+      lastSyncedPayload = content;
+      return data.id;
+    }
+
+    async function syncWithGist(pushLocal = true) {
+      if (!syncConfig || isSyncing) return;
+      isSyncing = true;
+      updateSyncUI(null, "Sync…", "accent");
+      try {
+        const remoteRaw = await fetchRemoteGist(syncConfig);
+        if (remoteRaw && typeof remoteRaw === "object" && (remoteRaw.version || remoteRaw.meta || remoteRaw.checked)) {
+          state = mergeStates(state, remoteRaw);
+          saveState(false);
+          refreshAllUI();
+        }
+        const localPayload = buildSyncPayload(state);
+        const localSerialized = JSON.stringify(localPayload);
+        const remoteSerialized = remoteRaw ? JSON.stringify(buildSyncPayload(normalizeState(remoteRaw))) : "";
+        if (pushLocal && localSerialized !== remoteSerialized) {
+          await pushRemoteGist(syncConfig, localPayload);
+        } else {
+          lastSyncedPayload = localSerialized;
+        }
+        const nowStr = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("lastSyncText").textContent = `Dernière synchro à ${nowStr}`;
+        updateSyncUI("Synchro automatique activée entre vos deux appareils.", "Synchronisé", "ok");
+      } catch (err) {
+        console.error("Erreur synchro Gist:", err);
+        updateSyncUI("Erreur de synchronisation (vérifiez le token ou la connexion).", "Erreur sync", "danger");
+        setSyncFeedback("Impossible de joindre GitHub Gist (" + err.message + "). Vos modifs restent sauvegardées en local.", "err");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function scheduleSyncPush() {
+      if (!syncConfig) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        syncWithGist(true);
+      }, 700);
+    }
+
+    function startSyncPolling() {
+      clearInterval(pollTimer);
+      if (!syncConfig) return;
+      pollTimer = setInterval(() => {
+        if (document.visibilityState === "visible") syncWithGist(false);
+      }, 12000);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        window.prompt("Copiez ce lien :", text);
+        return false;
+      }
+    }
+
+    function getBaseUrl() {
+      return window.location.origin + window.location.pathname + window.location.search;
+    }
+
+    document.getElementById("syncToggleBtn").addEventListener("click", () => {
+      const panel = document.getElementById("syncPanel");
+      panel.hidden = !panel.hidden;
     });
-    updateCampingBtn();
-    updateRestoreItemsBtn();
-    renderChecklist();
-    renderScenario();
-    renderPersonalBudget();
+    document.getElementById("closeSyncPanelBtn").addEventListener("click", () => {
+      document.getElementById("syncPanel").hidden = true;
+    });
+
+    document.getElementById("connectGistBtn").addEventListener("click", async () => {
+      const token = document.getElementById("gistTokenInput").value.trim();
+      const existingId = document.getElementById("gistIdInput").value.trim();
+      if (!token) {
+        setSyncFeedback("Collez d'abord un token GitHub ayant la permission gist.", "err");
+        return;
+      }
+      setSyncFeedback("Connexion en cours…");
+      try {
+        let gistId = existingId;
+        if (!gistId) {
+          gistId = await createRemoteGist(token, buildSyncPayload(state));
+        }
+        saveSyncConfig({ gistId, token });
+        document.getElementById("gistTokenInput").value = "";
+        document.getElementById("gistIdInput").value = "";
+        await syncWithGist(true);
+        startSyncPolling();
+        setSyncFeedback("Espace partagé prêt ! Cliquez sur « Copier le lien d'invitation pour mon date ».", "ok");
+      } catch (err) {
+        setSyncFeedback("Échec de connexion au Gist (" + err.message + "). Vérifiez que le token a le droit gist.", "err");
+      }
+    });
+
+    document.getElementById("copyInviteLinkBtn").addEventListener("click", async () => {
+      if (!syncConfig) return;
+      const url = getBaseUrl() + "#sync=" + encodeB64Url(syncConfig);
+      const copied = await copyText(url);
+      if (copied) setSyncFeedback("Lien d'invitation copié ! Envoyez-le à votre date : elle/il n'a plus qu'à l'ouvrir.", "ok");
+    });
+
+    document.getElementById("syncNowBtn").addEventListener("click", () => {
+      syncWithGist(true);
+    });
+
+    document.getElementById("disconnectGistBtn").addEventListener("click", () => {
+      clearTimeout(syncTimer);
+      clearInterval(pollTimer);
+      saveSyncConfig(null);
+      setSyncFeedback("Synchro déconnectée sur cet appareil (vos données locales sont conservées).");
+    });
+
+    document.getElementById("copyShareLinkBtn").addEventListener("click", async () => {
+      const url = getBaseUrl() + "#share=" + encodeB64Url(buildSyncPayload(state));
+      const copied = await copyText(url);
+      if (copied) setSyncFeedback("Lien de partage instantané copié ! Envoyez-le à votre date.", "ok");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && syncConfig) syncWithGist(false);
+    });
+    window.addEventListener("focus", () => {
+      if (syncConfig) syncWithGist(false);
+    });
+
+    function handleIncomingHash() {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#sync=")) {
+        try {
+          const cfg = decodeB64Url(hash.slice(6));
+          if (cfg && typeof cfg.gistId === "string" && typeof cfg.token === "string") {
+            saveSyncConfig({ gistId: cfg.gistId.trim(), token: cfg.token.trim() });
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            document.getElementById("syncPanel").hidden = false;
+            setSyncFeedback("Invitation détectée ! Synchronisation avec la liste partagée en cours…", "ok");
+          }
+        } catch (e) {
+          setSyncFeedback("Lien d'invitation invalide ou incomplet.", "err");
+        }
+      } else if (hash.startsWith("#share=")) {
+        try {
+          const incoming = decodeB64Url(hash.slice(7));
+          state = mergeStates(state, incoming);
+          saveState(true);
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          document.getElementById("syncPanel").hidden = false;
+          setSyncFeedback("Modifications du lien fusionnées avec votre liste !", "ok");
+        } catch (e) {
+          setSyncFeedback("Lien de partage invalide ou tronqué.", "err");
+        }
+      }
+    }
+
+    handleIncomingHash();
+    updateSyncUI();
+    populateCatSelect();
+    refreshAllUI();
+    if (syncConfig) {
+      syncWithGist(true);
+      startSyncPolling();
+    }
   </script>
 </body>
 
