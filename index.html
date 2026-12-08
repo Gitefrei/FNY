@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FCKNYE Festival — Préparation à deux, Budget & Infos</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 
 <body>
@@ -39,17 +39,19 @@
           <h3>Option 1 · Synchro auto en direct (GitHub Gist)</h3>
           <div id="syncSetupView">
             <p class="subtitle" style="margin-bottom:10px;">
-              Idéal pour voir vos modifications en direct chacun sur votre téléphone :
-              1) Créez un <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=FCKNYE%20Checklist"
-                target="_blank" rel="noopener noreferrer">token GitHub (scope <code>gist</code> uniquement)</a>,
-              2) Collez-le ci-dessous puis envoyez le lien d'invitation à votre date (aucun compte requis de son côté).
+              <strong>1.</strong> <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=FCKNYE%20Checklist"
+                target="_blank" rel="noopener noreferrer">Générer un token GitHub (case <code>gist</code> déjà cochée)</a><br />
+              <strong>2.</strong> Collez-le ici, puis envoyez le lien d'invitation à votre date (aucun compte requis de son côté).
             </p>
             <input class="sync-field" type="password" id="gistTokenInput"
-              placeholder="Token GitHub (ghp_... ou github_pat_...)" autocomplete="off" />
-            <input class="sync-field" type="text" id="gistIdInput"
-              placeholder="ID du Gist existant (laisser vide pour en créer un)" autocomplete="off" />
+              placeholder="Collez votre token GitHub ici (ghp_...)" autocomplete="off" />
+            <details style="margin-bottom:8px;font-size:0.82rem;color:var(--muted);">
+              <summary style="cursor:pointer;">Avancé : rejoindre un Gist déjà créé</summary>
+              <input class="sync-field" type="text" id="gistIdInput" style="margin-top:8px;"
+                placeholder="ID du Gist existant (optionnel)" autocomplete="off" />
+            </details>
             <div class="sync-actions">
-              <button class="btn-primary" id="connectGistBtn" type="button">Créer / Connecter l'espace partagé</button>
+              <button class="btn-primary" id="connectGistBtn" type="button">Activer la synchro en direct</button>
             </div>
           </div>
 
@@ -1375,11 +1377,16 @@
       isSyncing = true;
       updateSyncUI(null, "Sync…", "accent");
       try {
+        const beforeSerialized = JSON.stringify(buildSyncPayload(state));
         const remoteRaw = await fetchRemoteGist(syncConfig);
         if (remoteRaw && typeof remoteRaw === "object" && (remoteRaw.version || remoteRaw.meta || remoteRaw.checked)) {
-          state = mergeStates(state, remoteRaw);
-          saveState(false);
-          refreshAllUI();
+          const merged = mergeStates(state, remoteRaw);
+          const afterSerialized = JSON.stringify(buildSyncPayload(merged));
+          if (afterSerialized !== beforeSerialized) {
+            state = merged;
+            saveState(false);
+            refreshAllUI();
+          }
         }
         const localPayload = buildSyncPayload(state);
         const localSerialized = JSON.stringify(localPayload);
