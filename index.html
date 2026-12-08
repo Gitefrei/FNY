@@ -48,7 +48,10 @@
             <strong id="progressText">0 / 0 éléments prêts</strong>
             <span class="pill ok" id="progressPct" style="margin-left:8px;">0%</span>
           </div>
-          <button class="btn-ghost" id="resetChecklistBtn" type="button">Tout décocher</button>
+          <div class="header-actions">
+            <button class="btn-ghost" id="restoreItemsBtn" type="button" hidden>Restaurer les éléments standards</button>
+            <button class="btn-ghost" id="resetChecklistBtn" type="button">Tout décocher</button>
+          </div>
         </div>
         <div class="progress-bar-wrap">
           <div class="progress-bar" id="progressBar"></div>
@@ -533,6 +536,7 @@
       return {
         theme: "light",
         checked: {},
+        hiddenItems: [],
         customItems: [],
         filter: "all",
         includeCamping: true,
@@ -592,6 +596,7 @@
       return {
         theme: rawState.theme === "dark" ? "dark" : "light",
         checked: (rawState.checked && typeof rawState.checked === "object" && !Array.isArray(rawState.checked)) ? { ...rawState.checked } : {},
+        hiddenItems: Array.isArray(rawState.hiddenItems) ? rawState.hiddenItems.filter(id => typeof id === "string") : [],
         customItems: Array.isArray(rawState.customItems) ? rawState.customItems.filter(it => it && typeof it.id === "string" && typeof it.text === "string" && typeof it.cat === "string") : [],
         filter: ["all", "todo", "done"].includes(rawState.filter) ? rawState.filter : "all",
         includeCamping: typeof rawState.includeCamping === "boolean" ? rawState.includeCamping : true,
@@ -654,11 +659,22 @@
         .map(cat => ({
           ...cat,
           items: [
-            ...cat.items,
+            ...cat.items.filter(it => !state.hiddenItems.includes(it.id)),
             ...state.customItems.filter(ci => ci.cat === cat.id)
           ]
         }));
     }
+
+    const restoreItemsBtn = document.getElementById("restoreItemsBtn");
+    function updateRestoreItemsBtn() {
+      restoreItemsBtn.hidden = state.hiddenItems.length === 0;
+    }
+    restoreItemsBtn.addEventListener("click", () => {
+      state.hiddenItems = [];
+      saveState();
+      updateRestoreItemsBtn();
+      renderChecklist();
+    });
 
     function populateCatSelect() {
       const sel = document.getElementById("newItemCat");
@@ -732,20 +748,24 @@
             li.appendChild(cb);
             li.appendChild(lbl);
 
-            if (it.custom) {
-              const del = document.createElement("button");
-              del.type = "button";
-              del.className = "del-btn";
-              del.title = "Supprimer";
-              del.textContent = "✕";
-              del.addEventListener("click", () => {
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "del-btn";
+            del.title = "Supprimer";
+            del.setAttribute("aria-label", `Supprimer ${it.text}`);
+            del.textContent = "✕";
+            del.addEventListener("click", () => {
+              if (it.custom) {
                 state.customItems = state.customItems.filter(x => x.id !== it.id);
-                delete state.checked[it.id];
-                saveState();
-                renderChecklist();
-              });
-              li.appendChild(del);
-            }
+              } else {
+                state.hiddenItems.push(it.id);
+              }
+              delete state.checked[it.id];
+              saveState();
+              updateRestoreItemsBtn();
+              renderChecklist();
+            });
+            li.appendChild(del);
             ul.appendChild(li);
           });
           card.appendChild(ul);
@@ -925,6 +945,7 @@
       b.classList.toggle("active", b.dataset.filter === state.filter);
     });
     updateCampingBtn();
+    updateRestoreItemsBtn();
     renderChecklist();
     renderScenario();
     renderPersonalBudget();
