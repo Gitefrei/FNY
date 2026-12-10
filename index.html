@@ -135,6 +135,11 @@
           <select id="newItemCat"></select>
           <button class="btn-primary" type="submit">+ Ajouter</button>
         </form>
+
+        <form class="add-row" id="addCatForm">
+          <input type="text" id="newCatInput" placeholder="Ajouter une catégorie (ex. 8. Accessoires / Après-ski…)" required />
+          <button class="btn-ghost" type="submit">+ Nouvelle catégorie</button>
+        </form>
       </div>
 
       <div class="grid-2" id="checklistGrid"></div>
@@ -608,6 +613,7 @@
         restoredTs: {},
         restoreAllTs: 0,
         customDeleted: {},
+        customCatDeleted: {},
         includeCampingTs: 0,
         scenarioTs: 0,
         budgetValuesTs: {},
@@ -622,6 +628,7 @@
         checked: {},
         hiddenItems: [],
         customItems: [],
+        customCategories: [],
         filter: "all",
         includeCamping: true,
         scenario: "confort",
@@ -647,6 +654,7 @@
       copyNumMap(rawMeta.hiddenTs, m.hiddenTs);
       copyNumMap(rawMeta.restoredTs, m.restoredTs);
       copyNumMap(rawMeta.customDeleted, m.customDeleted);
+      copyNumMap(rawMeta.customCatDeleted, m.customCatDeleted);
       copyNumMap(rawMeta.budgetValuesTs, m.budgetValuesTs);
       copyNumMap(rawMeta.budgetPaidTs, m.budgetPaidTs);
       if (Number.isFinite(Number(rawMeta.restoreAllTs)) && Number(rawMeta.restoreAllTs) >= 0) {
@@ -720,6 +728,18 @@
         if (meta.hiddenTs[id] === undefined) meta.hiddenTs[id] = 1;
       });
 
+      const customCategories = Array.isArray(rawState.customCategories)
+        ? rawState.customCategories
+          .filter(c => c && typeof c.id === "string" && typeof c.title === "string")
+          .map(c => ({
+            id: c.id,
+            title: c.title,
+            custom: true,
+            ts: Number.isFinite(Number(c.ts)) ? Number(c.ts) : 1
+          }))
+          .filter(c => (meta.customCatDeleted[c.id] || 0) < c.ts)
+        : [];
+
       const customItems = Array.isArray(rawState.customItems)
         ? rawState.customItems
           .filter(it => it && typeof it.id === "string" && typeof it.text === "string" && typeof it.cat === "string")
@@ -731,7 +751,7 @@
             custom: true,
             ts: Number.isFinite(Number(it.ts)) ? Number(it.ts) : 1
           }))
-          .filter(it => (meta.customDeleted[it.id] || 0) < it.ts)
+          .filter(it => (meta.customDeleted[it.id] || 0) < it.ts && (meta.customCatDeleted[it.cat] || 0) < it.ts)
         : [];
 
       return {
@@ -740,6 +760,7 @@
         checked,
         hiddenItems,
         customItems,
+        customCategories,
         filter: ["all", "todo", "done"].includes(rawState.filter) ? rawState.filter : "all",
         includeCamping: typeof rawState.includeCamping === "boolean" ? rawState.includeCamping : true,
         scenario,
@@ -779,10 +800,26 @@
         outMeta.customDeleted[id] = Math.max(lm.customDeleted[id] || 0, rm.customDeleted[id] || 0);
       });
 
+      const allDeletedCatIds = new Set([...Object.keys(lm.customCatDeleted), ...Object.keys(rm.customCatDeleted)]);
+      allDeletedCatIds.forEach(id => {
+        outMeta.customCatDeleted[id] = Math.max(lm.customCatDeleted[id] || 0, rm.customCatDeleted[id] || 0);
+      });
+
+      const customCatMap = new Map();
+      [...local.customCategories, ...remote.customCategories].forEach(c => {
+        const ts = c.ts || 1;
+        if ((outMeta.customCatDeleted[c.id] || 0) >= ts) return;
+        const existing = customCatMap.get(c.id);
+        if (!existing || ts >= (existing.ts || 0)) {
+          customCatMap.set(c.id, { ...c, ts });
+        }
+      });
+
       const customMap = new Map();
       [...local.customItems, ...remote.customItems].forEach(it => {
         const ts = it.ts || 1;
         if ((outMeta.customDeleted[it.id] || 0) >= ts) return;
+        if ((outMeta.customCatDeleted[it.cat] || 0) >= ts) return;
         const existing = customMap.get(it.id);
         if (!existing || ts >= (existing.ts || 0)) {
           customMap.set(it.id, { ...it, ts });
@@ -846,6 +883,7 @@
         checked,
         hiddenItems,
         customItems: Array.from(customMap.values()),
+        customCategories: Array.from(customCatMap.values()),
         includeCamping,
         scenario,
         budget: { values, paid },
@@ -859,6 +897,7 @@
         checked: s.checked,
         hiddenItems: s.hiddenItems,
         customItems: s.customItems,
+        customCategories: s.customCategories,
         includeCamping: s.includeCamping,
         scenario: s.scenario,
         budget: s.budget,
@@ -917,8 +956,15 @@
       });
     });
 
+    function getAllCategoryDefs() {
+      return [
+        ...DEFAULT_CATEGORIES,
+        ...state.customCategories.map(c => ({ id: c.id, title: c.title, campingOnly: false, custom: true, items: [] }))
+      ];
+    }
+
     function getMergedCategories() {
-      return DEFAULT_CATEGORIES
+      return getAllCategoryDefs()
         .filter(c => state.includeCamping || !c.campingOnly)
         .map(cat => ({
           ...cat,
@@ -945,15 +991,20 @@
       renderChecklist();
     });
 
-    function populateCatSelect() {
+    function populateCatSelect(preferredCatId = null) {
       const sel = document.getElementById("newItemCat");
+      const currentVal = preferredCatId || sel.value;
       sel.innerHTML = "";
-      DEFAULT_CATEGORIES.forEach(c => {
+      const allCats = getAllCategoryDefs();
+      allCats.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c.id;
         opt.textContent = c.title;
         sel.appendChild(opt);
       });
+      if (currentVal && allCats.some(c => c.id === currentVal)) {
+        sel.value = currentVal;
+      }
     }
 
     function renderChecklist() {
@@ -984,7 +1035,43 @@
         card.className = "card";
 
         const h2 = document.createElement("h2");
-        h2.innerHTML = `<span>${cat.title}</span><span class="pill ${catDone === cat.items.length && cat.items.length > 0 ? "ok" : ""}">${catDone}/${cat.items.length}</span>`;
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = cat.title;
+        const rightGroup = document.createElement("span");
+        rightGroup.style.display = "inline-flex";
+        rightGroup.style.alignItems = "center";
+        rightGroup.style.gap = "6px";
+        const countPill = document.createElement("span");
+        countPill.className = `pill ${catDone === cat.items.length && cat.items.length > 0 ? "ok" : ""}`;
+        countPill.textContent = `${catDone}/${cat.items.length}`;
+        rightGroup.appendChild(countPill);
+
+        if (cat.custom) {
+          const delCatBtn = document.createElement("button");
+          delCatBtn.type = "button";
+          delCatBtn.className = "del-btn";
+          delCatBtn.title = "Supprimer cette catégorie";
+          delCatBtn.setAttribute("aria-label", `Supprimer la catégorie ${cat.title}`);
+          delCatBtn.textContent = "✕";
+          delCatBtn.addEventListener("click", () => {
+            const now = Date.now();
+            state.meta.customCatDeleted[cat.id] = now;
+            state.customCategories = state.customCategories.filter(c => c.id !== cat.id);
+            state.customItems.filter(it => it.cat === cat.id).forEach(it => {
+              state.meta.customDeleted[it.id] = now;
+              delete state.checked[it.id];
+              state.meta.checkedTs[it.id] = now;
+            });
+            state.customItems = state.customItems.filter(it => it.cat !== cat.id);
+            saveState();
+            populateCatSelect();
+            renderChecklist();
+          });
+          rightGroup.appendChild(delCatBtn);
+        }
+
+        h2.appendChild(titleSpan);
+        h2.appendChild(rightGroup);
         card.appendChild(h2);
 
         if (visibleItems.length === 0) {
@@ -1103,6 +1190,20 @@
       state.customItems.push({ id: uid, cat, text, note: "Ajout perso", custom: true, ts: now });
       input.value = "";
       saveState();
+      renderChecklist();
+    });
+
+    document.getElementById("addCatForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("newCatInput");
+      const title = input.value.trim();
+      if (!title) return;
+      const now = Date.now();
+      const cid = "cat_" + now + "_" + Math.random().toString(36).slice(2, 6);
+      state.customCategories.push({ id: cid, title, custom: true, ts: now });
+      input.value = "";
+      saveState();
+      populateCatSelect(cid);
       renderChecklist();
     });
 
@@ -1311,6 +1412,7 @@
 
     function refreshAllUI() {
       applyTheme();
+      populateCatSelect();
       document.querySelectorAll("[data-filter]").forEach(b => {
         b.classList.toggle("active", b.dataset.filter === state.filter);
       });
